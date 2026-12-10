@@ -1,9 +1,44 @@
 [
   {
-    "context": "Editor",
     "bindings": {
-      "alt-s": ["task::Spawn", { "task_name": "Git: Quick Sync" }]
+      "alt-space ctrl-w": ["pane::CloseAllItems", { "close_pinned": false }],
+      "alt-space shift-v": "project_panel::CollapseAllEntries",
     }
   },
-  { "context": "Workspace", "bindings": { "ctrl-shift-s": "workspace::SaveAll" }},
+  {
+    "context": "Editor",
+    "bindings": {
+      "alt-s": ["task::Spawn", { "task_name": "Git: Quick Sync" }],
+      "alt-0": "editor::FoldAll",
+      "alt-1": "editor::FoldAtLevel_1",
+      "alt-2": "editor::FoldAtLevel_2",
+      "alt-3": "editor::FoldAtLevel_3",
+      "alt-4": "editor::FoldAtLevel_4",
+      "alt-9": "editor::UnfoldAll",
+      "alt-space f": "editor::ToggleFold"
+    }
+  },
+  {
+    "context": "Editor && mode == full",
+    "bindings": {
+      "alt-space v": "pane::RevealInProjectPanel",
+
+    }
+  },
+  {
+    "context": "Editor && extension == typ",
+    "bindings": {
+      "alt-p": ["task::Spawn", { "task_name": "Typst: Compile Current File" }],
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-s": "workspace::SaveAll",
+      "ctrl-shift-s": "workspace::SaveAll",
+      "alt-space z": "workspace::ToggleAllDocks",
+    }
+  },
+  { "context": "Pane", "bindings": { "alt-w": null }},
+  { "context": "AcpThread", "bindings": { "alt-w": null }}
 ]
