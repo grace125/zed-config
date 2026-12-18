@@ -1,0 +1,90 @@
+[
+  {
+    "context": "Editor && vim_mode == normal && !VimWaiting",
+    "bindings": {
+      "i": "vim::InsertBefore",
+      "a": "vim::InsertAfter",
+      "v": "vim::ToggleVisual",
+      "h": "vim::Left",
+      "j": "vim::Down",
+      "k": "vim::Up",
+      "l": "vim::Right",
+      "d": ["vim::PushOperator", "Delete"],
+      "y": ["vim::PushOperator", "Yank"],
+      "p": "vim::Paste"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "escape": "vim::NormalBefore",
+      "backspace": "editor::Backspace",
+      "enter": "editor::Newline"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == visual",
+    "bindings": {
+      "escape": "vim::SwitchToNormalMode",
+      "h": "vim::Left",
+      "j": "vim::Down",
+      "k": "vim::Up",
+      "l": "vim::Right"
+    }
+  }
+]
+
+/*[
+  {
+    "context": "VimControl && !VimWaiting && vim_mode != insert",
+    "bindings": {
+      ":": [
+        "workspace::SendKeystrokes",
+        "ctrl-shift-p :"
+      ]
+    }
+  },
+  {
+    "bindings": {
+      "alt-space ctrl-w": ["pane::CloseAllItems", { "close_pinned": false }],
+      "alt-space shift-v": "project_panel::CollapseAllEntries",
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "alt-s": ["task::Spawn", { "task_name": "Git: Quick Sync" }],
+      "alt-0": "editor::FoldAll",
+      "alt-1": "editor::FoldAtLevel_1",
+      "alt-2": "editor::FoldAtLevel_2",
+      "alt-3": "editor::FoldAtLevel_3",
+      "alt-4": "editor::FoldAtLevel_4",
+      "alt-9": "editor::UnfoldAll",
+      "alt-space f": "editor::ToggleFold",
+      "alt-e": ["editor::GoToDiagnostic", { "severity": "error" }],
+    }
+  },
+  {
+    "context": "Editor && mode == full",
+    "bindings": {
+      "space p p": "pane::RevealInProjectPanel",
+
+    }
+  },
+  {
+    "context": "Editor && VimControl && extension == typ",
+    "bindings": {
+      "space p enter": ["task::Spawn", { "task_name": "Typst: Compile Current File" }],
+    }
+  },
+  {
+    "context": "Workspace || VimControl",
+    "bindings": {
+      "ctrl-s": "workspace::SaveAll",
+      "ctrl-shift-s": "workspace::SaveAll",
+      "space z": "workspace::ToggleAllDocks",
+    }
+  },
+  { "context": "Pane", "bindings": { "alt-w": null }},
+  { "context": "AcpThread", "bindings": { "alt-w": null }}
+]*/

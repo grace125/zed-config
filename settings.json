@@ -1,6 +1,42 @@
 {
+  "go_to_definition_fallback": "none",
+  "auto_install_extensions": {
+    "typst": true
+  },
+  "base_keymap": "None",
+  "buffer_font_features": {
+    "calt": false
+  },
+  "buffer_font_size": 14,
+  "command_aliases": {
+
+  },
+  "diagnostics": {
+    "inline": {
+      "enabled": true,
+      "update_debounce_ms": 150,
+      "padding": 4,
+      "max_severity": null,
+    }
+  },
+  "disable_ai": true,
   "document_folding_ranges": "on",
+  "icon_theme": {
+    "mode": "light",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "languages": {
+    "JSON": {
+      "document_folding_ranges": "off"
+    },
+    "JSONC": {
+      "document_folding_ranges": "off"
+    }
+  },
   "project_panel": {
+    "file_icons": true,
+    "show_diagnostics": "all",
     "auto_reveal_entries": false,
     "indent_size": 16,
     // "indent_guides": { "show": "never", "": "" },
@@ -9,25 +45,40 @@
     "starts_open": true,
     "scrollbar": { "show": "never" },
   },
-  "disable_ai": true,
-  "auto_install_extensions": {
-    "typst": true
+  "sticky_scroll": { "enabled": true    },
+  "tabs": {
+    "file_icons": true,
+    "show_diagnostics": "all"
   },
-  "terminal": { "shell": {
-    "program": "C:\\Program Files\\Git\\bin\\bash.exe"
-  }},
   "tab_bar": { "show_pinned_tabs_in_separate_row": true },
-  "vim_mode": false,
-  "icon_theme": {
-    "mode": "light",
-    "light": "Zed (Default)",
-    "dark": "Zed (Default)"
-  },
-  "ui_font_size": 16,
-  "buffer_font_size": 14,
+  "terminal": { "shell": {
+    "program": "C:\\Program Files\\Git\\bin\\bash.exe",
+  }},
   "theme": {
     "mode": "light",
     "light": "One Light",
     "dark": "One Dark"
   },
+  "theme_overrides": {
+    "One Light": {
+      "error": "#ff2e2e",
+      "error.background": "#fc8888",
+      "error.border": "#ff0000"
+    },
+    "One Dark": {
+      "error": "#ff2e2e",
+      "error.background": "#fc8888",
+      "error.border": "#ff0000"
+    }
+  },
+  "toolbar": {
+    "breadcrumbs": true
+  },
+  "ui_font_size": 16,
+  "vim": {
+    "use_system_clipboard": "on_yank"
+  },
+  "vim_mode": true,
+  "which_key": { "enabled": true },
+  "indent_guides": { "coloring": "indent_aware" },
 }

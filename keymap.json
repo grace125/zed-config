@@ -1,44 +1,3188 @@
-[
-  {
-    "bindings": {
-      "alt-space ctrl-w": ["pane::CloseAllItems", { "close_pinned": false }],
-      "alt-space shift-v": "project_panel::CollapseAllEntries",
-    }
-  },
-  {
-    "context": "Editor",
-    "bindings": {
-      "alt-s": ["task::Spawn", { "task_name": "Git: Quick Sync" }],
-      "alt-0": "editor::FoldAll",
-      "alt-1": "editor::FoldAtLevel_1",
-      "alt-2": "editor::FoldAtLevel_2",
-      "alt-3": "editor::FoldAtLevel_3",
-      "alt-4": "editor::FoldAtLevel_4",
-      "alt-9": "editor::UnfoldAll",
-      "alt-space f": "editor::ToggleFold"
-    }
-  },
-  {
-    "context": "Editor && mode == full",
-    "bindings": {
-      "alt-space v": "pane::RevealInProjectPanel",
+// TODO: extend tab shortcuts to work for navigating windows w. ctrl
+// vim::PushSneak/vim::PushSneakBackward
+// TODO: fix ctrl-left/right
+// TODO: alt as second thumb key
+// TODO: another layer
+// TODO: make two different keyboard layers for left/right thumb buttons
+// TODO: make ctrl-backspace work as expected/variants of this
+//     TODO: ctrl-/ should do what / does
+//     TODO: refactor shift-r to just r
+//     TODO: alt-tab
+// TODO: reverse p and shift-p; should I have shift-p at all?
+// TODO: what should delete do in normal mode?
+// TODO: get rid of shift-g; only use g e
+// TODO: explore helix versions of commands, to stay in select mode
+// TODO: alt to avoid losing selection in visual mode(?)
+// TODO: alt to allow most vim keybindings to be accessed in insert/replace mode(?)
+// TODO: keybindings to edit macros
 
-    }
-  },
-  {
-    "context": "Editor && extension == typ",
-    "bindings": {
-      "alt-p": ["task::Spawn", { "task_name": "Typst: Compile Current File" }],
-    }
-  },
-  {
-    "context": "Workspace",
-    "bindings": {
-      "ctrl-s": "workspace::SaveAll",
-      "ctrl-shift-s": "workspace::SaveAll",
-      "alt-space z": "workspace::ToggleAllDocks",
-    }
-  },
-  { "context": "Pane", "bindings": { "alt-w": null }},
-  { "context": "AcpThread", "bindings": { "alt-w": null }}
+[
+  // |  ctrl  |  alt  |  shift  |  symbol       |  description
+  // ---------------------------------------------------------------------------------------------------------------
+  // |        |       |         | `space`       | misc bindings
+    {
+      "context": "VimControl && !menu",
+      "bindings": {
+        "space p p": "pane::RevealInProjectPanel",
+        "space z p": "project_panel::CollapseAllEntries",
+        "space z z": "editor::ToggleFold",
+        // Zen mode
+        "space shift-z": "workspace::ToggleAllDocks",
+
+      }
+    },
+  // TODO: Window mode ( take some stress off of tab; are there any good commands for moving tabs across panes?)
+    // |        |       |         |  space w      | window mode
+    //           "space w v": "pane::SplitRight",
+    //           "space w s": "pane::SplitDown",
+    //           "space w left": "workspace::ActivatePaneLeft",
+    //           "space w down": "workspace::ActivatePaneDown",
+    //           "space w up": "workspace::ActivatePaneUp",
+    //           "space w right": "workspace::ActivatePaneRight",
+    //           "space w q": "pane::CloseActiveItem",
+    //           "space w r": "pane::SplitRight", // not a helix default
+    //           "space w d": "pane::SplitDown", // not a helix default
+    //       "context": "VimControl && !menu || !Editor && !Terminal",
+    //       "bindings": {
+    //         // window related commands (ctrl-w X)
+    //         "ctrl-w": null,
+    //         "ctrl-w left": "workspace::ActivatePaneLeft",
+    //         "ctrl-w right": "workspace::ActivatePaneRight",
+    //         "ctrl-w up": "workspace::ActivatePaneUp",
+    //         "ctrl-w down": "workspace::ActivatePaneDown",
+    //         "ctrl-w ctrl-h": "workspace::ActivatePaneLeft",
+    //         "ctrl-w ctrl-l": "workspace::ActivatePaneRight",
+    //         "ctrl-w ctrl-k": "workspace::ActivatePaneUp",
+    //         "ctrl-w ctrl-j": "workspace::ActivatePaneDown",
+    //         "ctrl-w h": "workspace::ActivatePaneLeft",
+    //         "ctrl-w l": "workspace::ActivatePaneRight",
+    //         "ctrl-w k": "workspace::ActivatePaneUp",
+    //         "ctrl-w j": "workspace::ActivatePaneDown",
+    //         "ctrl-w shift-left": "workspace::SwapPaneLeft",
+    //         "ctrl-w shift-right": "workspace::SwapPaneRight",
+    //         "ctrl-w shift-up": "workspace::SwapPaneUp",
+    //         "ctrl-w shift-down": "workspace::SwapPaneDown",
+    //         "ctrl-w x": "workspace::SwapPaneAdjacent",
+    //         "ctrl-w ctrl-x": "workspace::SwapPaneAdjacent",
+    //         "ctrl-w shift-h": "workspace::MovePaneLeft",
+    //         "ctrl-w shift-l": "workspace::MovePaneRight",
+    //         "ctrl-w shift-k": "workspace::MovePaneUp",
+    //         "ctrl-w shift-j": "workspace::MovePaneDown",
+    //         "ctrl-w >": "vim::ResizePaneRight",
+    //         "ctrl-w <": "vim::ResizePaneLeft",
+    //         "ctrl-w -": "vim::ResizePaneDown",
+    //         "ctrl-w +": "vim::ResizePaneUp",
+    //         "ctrl-w _": "vim::MaximizePane",
+    //         "ctrl-w =": "vim::ResetPaneSizes",
+    //         "ctrl-w g t": "pane::ActivateNextItem",
+    //         "ctrl-w ctrl-g t": "pane::ActivateNextItem",
+    //         "ctrl-w g shift-t": "pane::ActivatePreviousItem",
+    //         "ctrl-w ctrl-g shift-t": "pane::ActivatePreviousItem",
+    //         "ctrl-w w": "workspace::ActivateNextPane",
+    //         "ctrl-w ctrl-w": "workspace::ActivateNextPane",
+    //         "ctrl-w p": "workspace::ActivatePreviousPane",
+    //         "ctrl-w ctrl-p": "workspace::ActivatePreviousPane",
+    //         "ctrl-w shift-w": "workspace::ActivatePreviousPane",
+    //         "ctrl-w ctrl-shift-w": "workspace::ActivatePreviousPane",
+    //         "ctrl-w ctrl-v": "pane::SplitVertical",
+    //         "ctrl-w v": "pane::SplitVertical",
+    //         "ctrl-w shift-s": "pane::SplitHorizontal",
+    //         "ctrl-w ctrl-s": "pane::SplitHorizontal",
+    //         "ctrl-w s": "pane::SplitHorizontal",
+    //         "ctrl-w ctrl-c": "pane::CloseActiveItem",
+    //         "ctrl-w c": "pane::CloseActiveItem",
+    //         "ctrl-w ctrl-q": "pane::CloseActiveItem",
+    //         "ctrl-w q": "pane::CloseActiveItem",
+    //         "ctrl-w ctrl-a": "pane::CloseAllItems",
+    //         "ctrl-w a": "pane::CloseAllItems",
+    //         "ctrl-w ctrl-o": "workspace::CloseInactiveTabsAndPanes",
+    //         "ctrl-w o": "workspace::CloseInactiveTabsAndPanes",
+    //         "ctrl-w ctrl-n": "workspace::NewFileSplitHorizontal",
+    //         "ctrl-w n": "workspace::NewFileSplitHorizontal",
+    //         "g t": "vim::GoToTab",
+    //         "g shift-t": "vim::GoToPreviousTab",
+    //       },
+    //     },
+  // |        |       |         | `space space` | language-specific
+    // Typst
+      {
+        "context": "VimControl && !menu && extension == typ",
+        "bindings": {
+          "space space p": ["task::Spawn", { "task_name": "Typst: Compile Current File" }],
+          "space space s": ["task::Spawn", { "task_name": "Git: Quick Sync" }]
+        }
+      },
+  // |        |       |         | `0`           | start of line
+    {
+      "context": "VimControl && !menu",
+      "bindings": {
+        "0": "vim::StartOfLineDownward"
+      }
+    },
+  // |        |       |         | `0-9`         | vim numbers
+    {
+      "context": "VimControl && !menu",
+      "bindings": {
+        "1": ["vim::Number", 1], "2": ["vim::Number", 2], "3": ["vim::Number", 3],
+        "4": ["vim::Number", 4], "5": ["vim::Number", 5], "6": ["vim::Number", 6],
+        "7": ["vim::Number", 7], "8": ["vim::Number", 8], "9": ["vim::Number", 9],
+      }
+    },
+    { "context": "VimControl && VimCount", "bindings": { "0": ["vim::Number", 0] }},
+  // |        |       | (shift) | `a`           | (normal) insert after, (visual) select around
+    { "context": "vim_mode == normal && !menu", "bindings": { "a": "vim::InsertAfter", "shift-a": "vim::InsertEndOfLine" }},
+    { "context": "vim_mode == visual", "bindings": { "a": ["vim::PushObject", { "around": true }] }},
+  // |  ctrl  |       |         | `a`           | select all
+    { "context": "Editor", "bindings": { "ctrl-a": "editor::SelectAll", }},
+  // |        |       |         | `c`           | change
+    { "context": "vim_mode == normal && !menu", "bindings": { "c": "vim::PushChange" }},
+    { "context": "vim_mode == visual",          "bindings": { "c": "vim::Substitute" }},
+    { "context": "vim_operator == c",           "bindings": { "c": "vim::CurrentLine" }},
+  // |  ctrl  |       |         | `c`           | copy
+    { "context": "Editor", "bindings": { "ctrl-c": "editor::Copy" }},
+    { "context": "vim_mode == visual || vim_mode == insert", "bindings": { "ctrl-c": ["action::Sequence", ["editor::Copy", "vim::SwitchToNormalMode"]] }},
+  // |        |       |         | `d`           | delete
+    { "context": "vim_mode == normal && !menu", "bindings": { "d": "vim::PushDelete",                             "? d": "vim::PushDelete"}},
+    { "context": "vim_mode == visual",          "bindings": { "d": "vim::VisualDelete",                           "? d": "vim::VisualDelete", }},
+    { "context": "vim_operator == d",           "bindings": { "d":  "vim::CurrentLine",                           "? d": "vim::CurrentLine", }},
+    { "context": "vim_operator == ds",          "bindings": { "d s": "vim::AnyBrackets", "s": "vim::AnyBrackets", "? s": "vim::AnyBrackets", }},
+  // |  ctrl  |       |         | `d`           | select next
+    { "context": "Editor", "bindings": { "ctrl-d": ["editor::SelectNext", { "replace_newest": false }], }},
+  // |        |       |         | `f`           | from
+    { "context": "VimControl && !menu", "bindings": {
+      "f": ["vim::PushFindBackward", { "after": false, "multiline": false }],
+      "shift-f": ["vim::PushFindBackward", { "after": true, "multiline": false }],
+    }},
+  // |  ctrl  |       | (shift) | `f`           | search and replace
+    { "bindings": { "ctrl-f": "vim::Search", }, "context": "Editor && !menu" },
+    { "bindings": { "ctrl-shift-f": "buffer_search::DeployReplace", }, "context": "Editor && !menu" },
+  // |        |       | (shift) | `g`           | go to
+    { "context": "VimControl && !menu", "bindings": {
+      "g       a": "editor::SelectAllMatches",
+      "g shift-a": "editor::FindAllReferences",
+      "g       b": "editor::BlameHover",
+      "g       c": null,
+      "g       d": "editor::GoToDefinition",
+      "g       e": "vim::EndOfDocument",
+      "g shift-d": "editor::GoToDeclaration",
+      "g       f": "editor::OpenSelectedFilename",
+      "g       g": "vim::StartOfDocument",
+      "  shift-g": "vim::EndOfDocument",
+      "g       h": "editor::Hover",
+      "g       i": "vim::InsertAtPrevious",
+      "g shift-i": "editor::GoToImplementation",
+      "g       n": "vim::SelectNextMatch",
+      "g shift-n": "vim::SelectPreviousMatch",
+      "g shift-o": "outline::Toggle",
+      "g       r": "editor::FindAllReferences",
+      "g       s": "outline::Toggle",
+      "g shift-s": "project_symbols::Toggle",
+      "g       t": "editor::GoToTypeDefinition",
+      "g       v": "vim::RestoreVisualSelection",
+      "g       x": "editor::OpenUrl",
+      "g    left": "pane::GoToOlderTag",
+      "g   right": "pane::GoToNewerTag",
+      "g       .": "editor::ToggleCodeActions",
+      "g shift-l": "vim::ShowLocation",
+      "g       >": ["editor::SelectNext", { "replace_newest": true }],
+      "g       <": ["editor::SelectPrevious", { "replace_newest": true }],
+      "g   space": "editor::OpenExcerpts", // zed specific
+      "g       *": ["vim::MoveToNext", { "partial_word": true }],
+      "g       #": ["vim::MoveToPrevious", { "partial_word": true }],
+      "g       ]": "editor::GoToDiagnostic",
+      "g       [": "editor::GoToPreviousDiagnostic",
+      "g       u": "vim::ChangeListOlder",
+      "g shift-u": "vim::ChangeListOlder",
+    }},
+  // |        |       | (shift) | `i`           | insert mode
+    { "context": "VimControl && !menu", "bindings": { "i": "vim::InsertBefore" }},
+    { "context": "VimControl && !menu", "bindings": { "shift-i": "vim::InsertFirstNonWhitespace" }},
+    { "context": "vim_mode == visual", "bindings": { "i": ["vim::PushObject", { "around": false }] }},
+  // |        |       |         | `m`           | mark
+    { "context": "VimControl && !menu", "bindings": { "m": "vim::PushMark", }},
+  // |        |       |  shift  | `m`           | helix multicursor
+    {
+      "context": "VimControl && !menu",
+      "bindings": {
+        "shift-m s": "vim::HelixSelectRegex",
+        "shift-m alt-s": ["editor::SplitSelectionIntoLines", { "keep_selections": true }],
+        "shift-m ;": "vim::HelixCollapseSelection",
+        "shift-m alt-;": "vim::OtherEnd",
+        "shift-m ,": "vim::HelixKeepNewestSelection",
+        "shift-m shift-c": "vim::HelixDuplicateBelow",
+        "shift-m alt-shift-c": "vim::HelixDuplicateAbove",
+        "shift-m %": "editor::SelectAll",
+        "shift-m x": "vim::HelixSelectLine",
+        "shift-m *": "buffer_search::UseSelectionForFind",
+        "shift-m shift-x": "editor::SelectLine",
+        "shift-m _": "vim::HelixTrimSelections",
+        "shift-m ctrl-c": ["editor::ToggleComments", { "advance_downwards": false, "comment_empty_lines": false }],
+        "shift-m alt-o": "editor::SelectLargerSyntaxNode",
+        "shift-m alt-i": "editor::SelectSmallerSyntaxNode",
+        "shift-m alt-p": "editor::SelectPreviousSyntaxNode",
+        "shift-m alt-n": "editor::SelectNextSyntaxNode",
+      },
+    },
+  // |        |       | (shift) | `o`           | insert line (normal mode)
+    { "context": "vim_mode == normal && !menu", "bindings": { "o": "vim::InsertLineBelow", "shift-o": "vim::InsertLineAbove" }},
+  // |        |       | (shift) | `o`           | other end   (visual mode)
+    { "context": "vim_mode == visual", "bindings": { "o": "vim::OtherEnd", "shift-o": "vim::OtherEndRowAware" }},
+  // |        |       | (shift) | `p`           | paste (shift: mode)
+    {
+      "context": "VimControl && !menu",
+      "bindings": {
+        "p": ["vim::Paste", { "before": false }],
+        "shift-p up": ["vim::Paste", { "before": true, "preserve_clipboard": true }],
+        "shift-p down": ["vim::Paste", { "before": false, "preserve_clipboard": true }],
+      }
+    },
+  // |  ctrl  |       |  shift  | `p`           | toggle project panel
+     { "context": "Workspace", "bindings": { "ctrl-shift-p": "command_palette::Toggle" }},
+  // |        |       |         | `q`           | record macro
+    { "context": "VimControl && !menu", "bindings": { "q": "vim::ToggleRecord", }},
+  // |        |       |         | `r`           | replace mode
+    { "context": "VimControl && !menu", "bindings": { "r": ["workspace::SendKeystrokes", "m G § r"] }},
+    { "context": "vim_mode == visual",  "bindings": { "r": "vim::Substitute" }},
+    { "context": "vim_operator == r",   "bindings": { "r": "vim::CurrentLine" }},
+  // |  ctrl  |       | (shift) | `s`           | save (mode: shift)
+    { "context": "Workspace", "bindings": { "ctrl-s": "workspace::SaveAll" }},
+    { "context": "VimControl && !menu", "bindings": {
+        "ctrl-shift-s s": "workspace::Save",
+        "ctrl-shift-s a": "workspace::SaveAll",
+        "ctrl-shift-s f": "workspace::SaveAs",
+      },
+    },
+  // |        |       |         | `s`           | surrounds (operator), select mode (normal/visual)
+    { "context": "vim_operator == c",           "bindings": { "s":  "vim::PushChangeSurrounds", }},
+    { "context": "vim_operator == d",           "bindings": { "s":  "vim::PushDeleteSurrounds", }},
+    { "context": "vim_operator == y",           "bindings": { "s":  "vim::PushAddSurrounds", }},
+    { "context": "vim_mode == normal || vim_mode == visual && !menu", "bindings": { "s": ["workspace::SendKeystrokes", "v a ?"] }},
+    { "context": "vim_mode == normal || vim_mode == visual && !menu", "bindings": { "shift-s": ["workspace::SendKeystrokes", "§ V § I ?"] }},
+    {
+      "context": "vim_operator == a || vim_operator == i || vim_operator == ds || vim_operator == cs || vim_operator == ys",
+      "bindings": {
+        "w": "vim::Word",                                          "? w": "vim::Word",
+        "shift-w": ["vim::Word", { "ignore_punctuation": true }],  "? shift-w": ["vim::Word", { "ignore_punctuation": true }],
+        "t": "vim::Tag",                                           "? t": "vim::Tag",
+        ".": "vim::Sentence",                                      "? .": "vim::Sentence",
+        "p": "vim::Paragraph",                                     "? p": "vim::Paragraph",
+        "q": "vim::AnyQuotes",                                     "? q": "vim::AnyQuotes",
+        "shift-q '": "vim::Quotes",                                "? shift-q '": "vim::Quotes",
+        "shift-q `": "vim::BackQuotes",                            "? shift-q `": "vim::BackQuotes",
+        "shift-q \"": "vim::DoubleQuotes",                         "? shift-q \"": "vim::DoubleQuotes",
+        "ctrl-q": "vim::MiniQuotes",                               "? ctrl-q": "vim::MiniQuotes",
+        "|": "vim::VerticalBars",                                  "? |": "vim::VerticalBars",
+        "b": "vim::AnyBrackets",                                   "? b": "vim::AnyBrackets",
+        "s": "vim::AnyPair",                                       "? s": "vim::AnyPair",
+        "shift-b [": ["vim::SquareBrackets", { "opening": true }], "? shift-b [": ["vim::SquareBrackets", { "opening": true }],
+        "shift-b ]": "vim::SquareBrackets",                        "? shift-b ]": "vim::SquareBrackets",
+        "shift-b {": ["vim::CurlyBrackets", { "opening": true }],  "? shift-b {": ["vim::CurlyBrackets", { "opening": true }],
+        "shift-b }": "vim::CurlyBrackets",                         "? shift-b }": "vim::CurlyBrackets",
+        "shift-b <": ["vim::AngleBrackets", { "opening": true }],  "? shift-b <": ["vim::AngleBrackets", { "opening": true }],
+        "shift-b >": "vim::AngleBrackets",                         "? shift-b >": "vim::AngleBrackets",
+        "shift-b (": ["vim::Parentheses", { "opening": true }],    "? shift-b (": ["vim::Parentheses", { "opening": true }],
+        "shift-b )": "vim::Parentheses",                           "? shift-b )": "vim::Parentheses",
+        "a": "vim::Argument",                                      "? a": "vim::Argument",
+        "i": "vim::IndentObj",                                     "? i": "vim::IndentObj",
+        "shift-i": ["vim::IndentObj", { "include_below": true }],  "? shift-i": ["vim::IndentObj", { "include_below": true }],
+        "f": "vim::Method",                                        "? f": "vim::Method",
+        "c": "vim::Class",                                         "? c": "vim::Class",
+        "e": "vim::EntireFile",                                    "? e": "vim::EntireFile",
+        "/": "vim::Comment",                                       "? /": "vim::Comment",
+      },
+    },
+  // |        |       |         | `t`           | to
+    { "context": "VimControl && !menu", "bindings": {
+      "t": ["vim::PushFindForward", { "before": false, "multiline": false }],
+      "shift-t": ["vim::PushFindForward", { "before": true, "multiline": false }],
+    }},
+  // |  ctrl  |       |  shift  | `t`           | open previous closed tab
+    { "context": "Pane", "bindings": { "ctrl-shift-t": "pane::ReopenClosedItem", }},
+  // |        |       | (shift) | `u`           | vim undo/redo
+    { "bindings": { "u": "vim::Undo", "shift-u": "vim::Redo"}, "context": "vim_mode == normal && !menu" },
+  // |  ctrl  |       | (shift) | `u`           | lower/upper case
+    { "context": "VimControl && !menu", "bindings": {
+      "ctrl-u": "vim::PushLowercase",
+      "ctrl-shift-u": "vim::PushUppercase",
+    }},
+    { "context": "vim_mode == visual", "bindings": {
+      "ctrl-u": "vim::ConvertToLowerCase",
+      "ctrl-shift-u": "vim::ConvertToUpperCase",
+    }},
+  // |        | (alt) | (shift) | `v`           | visual mode
+    { "context": "(vim_mode == normal || vim_mode == visual) && !menu", "bindings": {
+      "v":            "vim::SwitchToVisualMode",        "? v":            "vim::SwitchToVisualMode",
+      "shift-v":      "vim::SwitchToVisualLineMode",    "? shift-v":      "vim::SwitchToVisualLineMode",
+      "alt-v":        "vim::SwitchToVisualBlockMode",   "? alt-v":        "vim::SwitchToVisualBlockMode",
+      "alt-shift-v":  null,                             "? alt-shift-v":  null,
+    }},
+    { "context": "vim_mode == operator", "bindings": { "v": "vim::PushForcedMotion", "? v": "vim::PushForcedMotion", }},
+  // |  ctrl  |       |         | `v`           | paste from clipboard
+    { "bindings": { "ctrl-v": ["vim::Paste", { "before": true }] }, "context": "Editor" },
+  // |        |  alt  |         | `w`           | close _____ tabs
+    {
+      "context": "Pane",
+      "bindings": {
+        "alt-w w": ["pane::CloseActiveItem",           { "close_pinned": false }],
+        "alt-w a": ["pane::CloseAllItems",             { "close_pinned": false }],
+        "alt-w c": ["pane::CloseCleanItems",           { "close_pinned": false }],
+        "alt-w left": ["pane::CloseItemsToTheLeft",    { "close_pinned": false }],
+        "alt-w right": ["pane::CloseItemsToTheRight",  { "close_pinned": false }],
+        "alt-w i": ["pane::CloseInactiveItems",        { "close_pinned": false }],
+      },
+    },
+  // |  ctrl  |       | (shift) | `w`           | close (all) tabs
+    {
+      "context": "Pane",
+      "bindings": {
+        "ctrl-w": ["pane::CloseActiveItem",           { "close_pinned": false }],
+        "ctrl-shift-w": ["pane::CloseAllItems",             { "close_pinned": false }],
+      },
+    },
+  // |        |       |         | `x`           | delete character
+    { "context": "vim_mode == normal && !menu", "bindings": { "x": "vim::DeleteRight" }},
+    { "context": "vim_mode == visual",          "bindings": { "x": "vim::VisualDelete" }},
+  // |  ctrl  |       |         | `x`           | cut
+    { "context": "vim_mode == visual", "bindings": { "ctrl-x": "editor::Cut" }},
+    { "context": "vim_mode == insert", "bindings": { "ctrl-x": ["action::Sequence", ["editor::Cut", "vim::SwitchToNormalMode"]], }},
+  // |        |       |         | `y`           | yank
+    { "context": "vim_mode == normal && !menu", "bindings": { "y": "vim::PushYank" }},
+    { "context": "vim_mode == visual",          "bindings": { "y": ["workspace::SendKeystrokes", "§ Y § ctrl-r"] }},
+    { "context": "vim_operator == y",           "bindings": { "y": "vim::CurrentLine" }},
+  // |  ctrl  |       | (shift) | `z`           | editor undo/redo
+    { "bindings": { "ctrl-z": "project_panel::Undo", "ctrl-shift-z": "project_panel::Redo" }, "context": "ProjectPanel" },
+    { "bindings": { "ctrl-z": "editor::Undo", "ctrl-shift-z": "editor::Redo" }, "context": "Editor" },
+  // |        |       | (shift) | `z`           | fold mode
+    { "context": "VimControl && !menu", "bindings": {
+      "z z": "editor::ToggleFold",
+      "z a": "editor::ToggleFold",
+      "z b": "editor::FoldFunctionBodies",
+      "z f": "editor::FoldSelectedRanges",
+      "z shift-z": "editor::ToggleFoldRecursive",           "shift-z shift-z": "editor::ToggleFoldRecursive",
+      "z left": null,
+      "z right": null,
+      "z up": ["action::Sequence", ["vim::PreviousLesserIndent", "editor::FoldRecursive"]],
+      "z down": "editor::UnfoldLines",
+      "z =": "editor::FoldAtCurrentIndentationLevel",
+
+      "z $": "editor::UnfoldAll",
+      "z 0": "editor::FoldAll",
+      "z 1": "editor::FoldAtLevel_1",  "z 2": "editor::FoldAtLevel_2",  "z 3": "editor::FoldAtLevel_3",
+      "z 4": "editor::FoldAtLevel_4",  "z 5": "editor::FoldAtLevel_5",  "z 6": "editor::FoldAtLevel_6",
+      "z 7": "editor::FoldAtLevel_7",  "z 8": "editor::FoldAtLevel_8",  "z 9": "editor::FoldAtLevel_9",
+    }},
+  // |        |       |         | `>`           | indent
+    { "context": "vim_mode == normal && !menu", "bindings": { ">": "vim::PushIndent" }},
+            { "context": "vim_mode == visual",          "bindings": { ">": ["workspace::SendKeystrokes", "§ > § ctrl-r"] }},
+    { "context": "vim_operator == >",           "bindings": { ">": "vim::CurrentLine" }},
+  // |        |       |         | `<`           | outdent
+    { "context": "vim_mode == normal && !menu", "bindings": { "<": "vim::PushOutdent" }},
+    { "context": "vim_mode == visual",          "bindings": { "<": ["workspace::SendKeystrokes", "§ < § ctrl-r"] }},
+    { "context": "vim_operator == <",           "bindings": { "<": "vim::CurrentLine" }},
+  // |        |       |         | `=`           | auto-indent
+    { "context": "vim_mode == normal && !menu", "bindings": { "=":    "vim::PushAutoIndent" }},
+    { "context": "vim_mode == normal && !menu", "bindings": { "= =":  "vim::AutoIndent" }},
+    { "context": "vim_mode == visual",          "bindings": { "=":    ["workspace::SendKeystrokes", "§ = § ctrl-r"] }},
+  // |        |       |         | `+`           | increment
+    { "context": "VimControl && !menu", "bindings": { "+": "vim::Increment",  }},
+  // |        |       |         | `-`           | decrement
+    { "context": "VimControl && !menu", "bindings": { "-": "vim::Decrement", }},
+  // |        |       |         | `|`           | go to column
+    { "context": "VimControl && !menu", "bindings": { "|": "vim::GoToColumn", }},
+  // |        |       |         | `{` `}`       | start/end of paragraph
+    { "context": "VimControl && !menu", "bindings": { "{": "vim::StartOfParagraph",  }},
+    { "context": "VimControl && !menu", "bindings": { "}": "vim::EndOfParagraph", }},
+  // |        |       |         | `(` `)`       | start/end of sentence
+    { "context": "VimControl && !menu", "bindings": { "(": "vim::SentenceBackward",  }},
+    { "context": "VimControl && !menu", "bindings": { ")": "vim::SentenceForward", }},
+  // |        |       |         | `[` `]`       | next/previous
+    {
+      "context": "vim_mode == normal || vim_mode == visual || vim_mode == operator",
+      "bindings": {
+        "] ]": "vim::NextSectionStart",
+        "] [": "vim::NextSectionEnd",
+        "[ [": "vim::PreviousSectionStart",
+        "[ ]": "vim::PreviousSectionEnd",
+        "] m": "vim::NextMethodStart",
+        "] shift-m": "vim::NextMethodEnd",
+        "[ m": "vim::PreviousMethodStart",
+        "[ shift-m": "vim::PreviousMethodEnd",
+        "[ n": "vim::MoveToPreviousMatch",
+        "] n": "vim::MoveToNextMatch",
+        "[ *": "vim::PreviousComment",
+        "[ /": "vim::PreviousComment",
+        "] *": "vim::NextComment",
+        "] /": "vim::NextComment",
+        "[ >": "vim::PreviousLesserIndent",
+        "[ <": "vim::PreviousGreaterIndent",
+        "[ =": "vim::PreviousSameIndent",
+        "] >": "vim::NextLesserIndent",
+        "] <": "vim::NextGreaterIndent",
+        "] =": "vim::NextSameIndent",
+        "] b": "pane::ActivateNextItem",
+        "[ b": "pane::ActivatePreviousItem",
+        "] shift-b": "pane::ActivateLastItem",
+        "[ shift-b": ["pane::ActivateItem", 0],
+        "] space": "vim::InsertEmptyLineBelow",
+        "[ space": "vim::InsertEmptyLineAbove",
+        "] d": "editor::GoToDiagnostic",
+        "[ d": "editor::GoToPreviousDiagnostic",
+        "[ e": "editor::MoveLineUp",
+        "] e": "editor::MoveLineDown",
+        "[ f": "workspace::FollowNextCollaborator",
+        "] f": "workspace::FollowNextCollaborator",
+        "] h": "editor::GoToHunk",
+        "[ h": "editor::GoToPreviousHunk",
+        "] }": ["vim::UnmatchedForward", { "char": "}" }],
+        "[ {": ["vim::UnmatchedBackward", { "char": "{" }],
+        "] )": ["vim::UnmatchedForward", { "char": ")" }],
+        "[ (": ["vim::UnmatchedBackward", { "char": "(" }],
+        "[ r": "vim::GoToPreviousReference",
+        "] r": "vim::GoToNextReference",
+        // tree-sitter related commands
+        "[ x": "vim::SelectLargerSyntaxNode",
+        "] x": "vim::SelectSmallerSyntaxNode",
+      },
+    },
+  // |        |       |         | `:`           | command
+    { "context": "vim_mode == normal && !menu", "bindings": { ":": [ "action::Sequence", [ "command_palette::Toggle", ["workspace::SendKeystrokes", ":"]]] }},
+    { "context": "vim_mode == visual",          "bindings": { ":": "vim::VisualCommand"}},
+    { "context": "VimControl && VimCount",      "bindings": { ":": "vim::CountCommand" }},
+  // |        |       |         | `.`           | repeat
+    { "context": "VimControl && !menu", "bindings": { ".": "vim::Repeat", }},
+  // |        |       |         | `?`           | TODO: open keymap (file?)
+  // |  ctrl  | (alt) |         | `?`           | ciphers
+    { "context": "vim_mode == visual", "bindings": { "ctrl-?": "vim::ConvertToRot13" }},
+    { "context": "vim_mode == visual", "bindings": { "ctrl-alt-?": "vim::ConvertToRot47" }},
+  // |        |       |         | `!`           | shell commands
+    { "context": "vim_mode == normal", "bindings": { "!": "vim::PushShellCommand", }},
+    { "context": "vim_mode == visual", "bindings": { "!": "vim::ShellCommand", }},
+    { "context": "vim_operator == sh", "bindings": { "!": "vim::CurrentLine", }},
+  // |  ctrl  |       |         | ```           | toggle terminal
+     { "context": "Workspace", "bindings": { "ctrl-`": "terminal_panel::Toggle"  }},
+  // |        |       |         | ```           | jump to mark (row/column)
+    { "context": "VimControl && !menu", "bindings": { "`": ["vim::PushJump", { "line": false }] }},
+  // |        |       |         | `'`           | jump to mark (start of line)
+    { "context": "VimControl && !menu", "bindings": { "'": ["vim::PushJump", { "line": true }] }},
+  // | (ctrl) |       |         | `"`           | register
+    { "context": "VimControl && !menu", "bindings": { "\"": "vim::PushRegister", }},
+  // | (ctrl) |       | (shift) | `/`           | comment/block comment
+    { "context": "vim_mode == normal && !menu", "bindings": { "/":                "vim::PushToggleComments" }},
+    { "context": "vim_mode == normal && !menu", "bindings": { "/ /":              "vim::ToggleComments" }},
+    { "context": "vim_mode == visual",          "bindings": { "/":                ["workspace::SendKeystrokes", "§ / § ctrl-r"] }},
+    { "context": "vim_mode == normal && !menu", "bindings": { "ctrl-/":           ["editor::ToggleComments", { "advance_downwards": false, "comment_empty_lines": true }]}},
+    { "context": "vim_mode == normal && !menu", "bindings": { "shift-/":          "vim::PushToggleBlockComments" }},
+    // { "context": "vim_mode == normal && !menu", "bindings": { "shift-/ /":        "vim::ToggleBlockComments" }},
+    // { "context": "vim_mode == normal && !menu", "bindings": { "shift-/ shift-/":  "vim::ToggleBlockComments" }},
+    { "context": "vim_mode == visual",          "bindings": { "shift-/":          "vim::ToggleBlockComments" }},
+  // |  ctrl  |       |         | `\`           | literal characters
+    { "context": "Editor && !menu", "bindings": { "ctrl-\\": ["vim::PushLiteral", {}], }},
+  // |  ctrl  |       |         | `~`           | reverse case { "context": "VimControl && !menu", "bindings": { "~": "vim::PushOppositeCase", }},
+    { "context": "vim_mode == visual", "bindings": { "~": "vim::ChangeCase", }},
+  // |        |       |         | `%`           | go to percentage (count)
+    { "context": "VimControl && VimCount", "bindings": { "%": "vim::GoToPercentage" }},
+  // |        |       |         | `@`           | play macro
+    { "context": "VimControl && !menu", "bindings": { "@": "vim::PushReplayRegister", }},
+  // |        |       |         | `$`           | end of line
+    {
+      "context": "VimControl && !menu",
+      "bindings": {
+        "$": "vim::EndOfLineDownward"
+      }
+    },
+  // | (ctrl) | (alt) | (shift) | `§`           | helper bindings
+    {
+      "context": "Workspace",
+      "bindings": {
+        "§ f": "editor::ToggleFocus",
+        "§ r": "vim::SwitchToReplaceMode",
+        "§ left":       "workspace::ActivatePaneLeft",      "§ right":      "workspace::ActivatePaneRight",
+        "§ up":         "workspace::ActivatePaneUp",        "§ down":       "workspace::ActivatePaneDown",
+        "§ ctrl-left":  "workspace::ActivatePreviousPane",  "§ ctrl-right": "workspace::ActivateNextPane",
+        "§ home":       "workspace::ActivateLastPane",      "§ end":        null,
+        "§ M":          "vim::PushMark",
+        "§ R":          "vim::SwitchToReplaceMode",
+        "§ V":          "vim::SwitchToVisualMode",
+        "§ I":          ["vim::PushObject", { "around": false }],
+        "§ <":          "vim::Outdent",
+        "§ >":          "vim::Indent",
+        "§ =":          "vim::AutoIndent",
+        "§ D":          "vim::VisualDelete",
+        "§ Y":          "vim::VisualYank",
+        "§ /":          "vim::ToggleComments",
+        "§ ctrl-r":     "vim::RestoreVisualSelection",
+
+      },
+    },
+  // |        |       |         | `f1`          | toggle command palette { "context": "Workspace", "bindings": { "f1": "command_palette::Toggle" }},
+  // |        |       |         | `f2`          | rename
+    { "context": "Editor", "bindings": { "f2": "editor::Rename", }},
+  // |        |       |         | `f4`          | debugger: start
+    { "context": "Editor", "bindings": { "f4": "debugger::Start", }},
+  // |        |       |         | `f5`          | debugger: (none: Rerun), (shift: Stop), (ctrl-shift: RerunSession)
+    { "context": "Workspace", "bindings": { "f5": "debugger::Rerun" }},
+    {
+      // While a debug session is live, `Pause`/`Stop`/`RerunSession` take over their F-keys
+      // (region navigation stays on `ctrl-f6` / `shift-f6`), so they're inert when not debugging.
+      // Step commands and `Continue` are scoped to `debugger_stopped` instead, since they only
+      // make sense while execution is actually paused.
+      // `debugger::Start` stays global so a session can be started from anywhere.
+      "context": "Workspace && debugger_session",
+      "use_key_equivalents": true,
+      "bindings": {
+        "shift-f5": "debugger::Stop",
+        "ctrl-shift-f5": "debugger::RerunSession",
+      },
+    },
+    {
+      "context": "Workspace && debugger_running",
+      "use_key_equivalents": true,
+      "bindings": {
+        // Unbind `f5` to avoid dispatching the `debugger::Rerun` as that is what `f5` is bound to in the `Workspace`
+        // context.
+        "f5": null,
+      },
+    },
+    {
+      "context": "Workspace && debugger_stopped",
+      "use_key_equivalents": true,
+      "bindings": {
+        "f5": "debugger::Continue",
+      },
+    },
+  // |        |       |         | `f6`          |
+    {
+      // While a debug session is live, `Pause`/`Stop`/`RerunSession` take over their F-keys
+      // (region navigation stays on `ctrl-f6` / `shift-f6`), so they're inert when not debugging.
+      // Step commands and `Continue` are scoped to `debugger_stopped` instead, since they only
+      // make sense while execution is actually paused.
+      // `debugger::Start` stays global so a session can be started from anywhere.
+      "context": "Workspace && debugger_session",
+      "use_key_equivalents": true,
+      "bindings": {
+        "f6": "debugger::Pause",
+      },
+    },
+  // |        |       |         | `f8`          |
+    { "context": "Editor", "bindings": { "f8": ["editor::GoToDiagnostic", { "severity": { "min": "hint", "max": "error" } }], }},
+  // |        |       |         | `f10`         |
+    {
+      "context": "Workspace && debugger_stopped",
+      "use_key_equivalents": true,
+      "bindings": {
+        "f10": "debugger::StepOver",
+      },
+    },
+  // |        |       |         | `f11`         | fullscreen
+    { "context": "Workspace", "bindings": { "f11": "zed::ToggleFullScreen" }},
+    {
+      "context": "Workspace && debugger_stopped",
+      "use_key_equivalents": true,
+      "bindings": {
+        "f11": "debugger::StepInto",
+        "ctrl-f11": "debugger::StepInto",
+        "shift-f11": "debugger::StepOut",
+      },
+    },
+  // | (ctrl) | (alt) | (shift) | `f12`         | (alt): split, [(none): go to definition, (ctrl): go to implementation, (shift): find all references, (ctrl-shift): none]
+    { "context": "Editor", "bindings": {
+      "               f12": "editor::GoToDefinition",
+      "           alt-f12": "editor::GoToDefinitionSplit",
+      "         shift-f12": "editor::FindAllReferences",
+      "     alt-shift-f12": "editor::FindAllReferences",
+      "          ctrl-f12": "editor::GoToImplementation",
+      "      alt-ctrl-f12": "editor::GoToImplementationSplit",
+      "    shift-ctrl-f12": null,
+      "alt-shift-ctrl-f12": null
+    }},
+  // |        |       | (shift) | `enter`       | newline (normal), enter (insert), down (replace)
+    {
+      "context": "vim_mode == normal && !menu",
+      "bindings": {
+        "enter": ["workspace::SendKeystrokes", "o escape"],
+        "shift-enter": ["workspace::SendKeystrokes", "y y p"],
+      }
+    },
+    { "context": "vim_mode == insert", "bindings": {
+      "      enter": "editor::Newline",
+      "shift-enter": "editor::Newline",
+    }},
+    { "context": "vim_mode == replace", "bindings": {
+      "      enter": ["workspace::SendKeystrokes", "escape ` G          down left § M G § R"],
+      "shift-enter": ["workspace::SendKeystrokes", "escape right m G    down § M G § R"],
+    }},
+    { "context": "BufferSearchBar && !in_replace", "bindings": { "enter": "vim::SearchSubmit", }},// Search and Replace
+  // |        |       |         | `backspace`   | backspace (normal/replace), delete (visual), join lines (normal)
+    { "context": "vim_mode == insert", "bindings": {
+      "      backspace": "editor::Backspace",
+      "shift-backspace": "editor::Backspace",
+    }},
+    { "context": "vim_mode == replace", "bindings": {
+      "      backspace": ["workspace::SendKeystrokes", "left space left"],
+      "shift-backspace": ["workspace::SendKeystrokes", "left space left"]
+    }},
+  // |        |       |         | `escape`      | normal mode (insert/replace/visual), cancel (normal)
+    { "context": "vim_mode == insert || vim_mode == replace", "bindings": { "escape": "vim::NormalBefore", }},
+    { "context": "vim_mode == visual", "bindings": { "escape": "vim::SwitchToNormalMode", }},
+    { "context": "vim_mode == normal && !menu", "bindings": { "escape": "editor::Cancel" }},
+
+    // Vim/Helix consume Escape before menu::Cancel can dismiss notifications. macOS (Ctrl-C) and Linux
+    // (Ctrl-Escape) have alternatives, but Windows does not, so try menu::Cancel first on Windows and
+    // let Escape fall through when no notification is shown.
+    { "context": "Editor && mode == full && VimControl && vim_mode == normal && !menu && os == windows", "bindings": { "escape": "menu::Cancel", }},
+    { "context": "Editor && mode == full && VimControl && vim_mode == helix_normal && !menu && !BufferSearchBar && os == windows", "bindings": { "escape": "menu::Cancel", }},
+  // |        |       |         | `delete`      | join lines (normal)
+    {
+      "context": "vim_mode == normal && !menu",
+      "bindings": {
+        "backspace": "vim::JoinLines",
+        "shift-backspace": "vim::JoinLinesNoWhitespace"
+      }
+    },
+  // |        |       |         | `delete`      | delete (insert/visual/replace)
+    { "context": "vim_mode == visual",  "bindings": { "delete": "vim::VisualDelete" }},
+    { "context": "vim_mode == insert",  "bindings": { "delete": "vim::DeleteRight", }},
+    { "context": "vim_mode == replace", "bindings": { "delete": ["workspace::SendKeystrokes", "space"] }},
+  // |        |       | (shift) | `tab`         | change tab/pane
+    { "context": "VimControl && !menu", "bindings": { "tab 1": ["workspace::ActivatePane", 0], }},
+    { "context": "VimControl && !menu", "bindings": { "tab 2": ["workspace::ActivatePane", 1], }},
+    { "context": "VimControl && !menu", "bindings": { "tab 3": ["workspace::ActivatePane", 2], }},
+    { "context": "VimControl && !menu", "bindings": { "tab 4": ["workspace::ActivatePane", 3], }},
+    { "context": "VimControl && !menu", "bindings": { "tab 5": ["workspace::ActivatePane", 4], }},
+    { "context": "VimControl && !menu", "bindings": { "tab 6": ["workspace::ActivatePane", 5], }},
+    { "context": "VimControl && !menu", "bindings": { "tab 7": ["workspace::ActivatePane", 6], }},
+    { "context": "VimControl && !menu", "bindings": { "tab 8": ["workspace::ActivatePane", 7], }},
+    { "context": "VimControl && !menu", "bindings": { "tab 9": ["workspace::ActivatePane", 8], }},
+
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        tab":             "pane::ActivateNextItem"      }},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  tab":             "pane::ActivateNextItem"      }},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        shift-tab":       "pane::ActivatePreviousItem"  }},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  shift-tab":       "pane::ActivatePreviousItem"  }},
+
+    // Switch pane
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        left":            ["workspace::SendKeystrokes", "§ left § f"        ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  left":            ["workspace::SendKeystrokes", "§ left § f"        ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        right":           ["workspace::SendKeystrokes", "§ right § f"       ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  right":           ["workspace::SendKeystrokes", "§ right § f"       ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        up":              ["workspace::SendKeystrokes", "§ up § f"          ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  up":              ["workspace::SendKeystrokes", "§ up § f"          ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        down":            ["workspace::SendKeystrokes", "§ down § f"        ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  down":            ["workspace::SendKeystrokes", "§ down § f"        ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        ctrl-left":       ["workspace::SendKeystrokes", "§ ctrl-left § f"   ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  ctrl-left":       ["workspace::SendKeystrokes", "§ ctrl-left § f"   ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        ctrl-right":      ["workspace::SendKeystrokes", "§ ctrl-right § f"  ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  ctrl-right":      ["workspace::SendKeystrokes", "§ ctrl-right § f"  ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        home":            ["workspace::SendKeystrokes", "§ home § f"        ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  home":            ["workspace::SendKeystrokes", "§ home § f"        ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        end":             ["workspace::SendKeystrokes", "§ end § f"         ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  end":             ["workspace::SendKeystrokes", "§ end § f"         ]}},
+
+    // Move pane
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        alt-left":        ["workspace::SendKeystrokes", "§ alt-left § f"        ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  alt-left":        ["workspace::SendKeystrokes", "§ alt-left § f"        ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        alt-right":       ["workspace::SendKeystrokes", "§ alt-right § f"       ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  alt-right":       ["workspace::SendKeystrokes", "§ alt-right § f"       ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        alt-up":          ["workspace::SendKeystrokes", "§ alt-up § f"          ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  alt-up":          ["workspace::SendKeystrokes", "§ alt-up § f"          ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        alt-down":        ["workspace::SendKeystrokes", "§ alt-down § f"        ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  alt-down":        ["workspace::SendKeystrokes", "§ alt-down § f"        ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        ctrl-alt-left":   ["workspace::SendKeystrokes", "§ ctrl-alt-left § f"   ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  ctrl-alt-left":   ["workspace::SendKeystrokes", "§ ctrl-alt-left § f"   ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        ctrl-alt-right":  ["workspace::SendKeystrokes", "§ ctrl-alt-right § f"  ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  ctrl-alt-right":  ["workspace::SendKeystrokes", "§ ctrl-alt-right § f"  ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  alt-home":        ["workspace::SendKeystrokes", "§ alt-home § f"        ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        alt-home":        ["workspace::SendKeystrokes", "§ alt-home § f"        ]}},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "shift-tab  alt-end":         ["workspace::SendKeystrokes", "§ alt-end § f"         ]}},
+  // |        |       |         | `tab`         | tab (insert/replace)
+    { "context": "vim_mode == insert || vim_mode == replace", "bindings": { "tab": "editor::Tab", }},
+    { "context": "VimControl || EmptyPane || SharedScreen", "bindings": { "tab        alt-end":         ["workspace::SendKeystrokes", "§ alt-end § f"         ]}},
+  // | (ctrl) | (alt) | (shift) | `up`/`down`   | movement
+    { "context": "Editor && !menu",
+      "bindings": {
+        "up": ["vim::Up", { "display_lines": true }],
+        "down": ["vim::Down", { "display_lines": true }],
+        "shift-up": ["action::Sequence", ["vim::SwitchToVisualLineMode", ["vim::Up", { "display_lines": true }]]],
+        "shift-down": ["action::Sequence", ["vim::SwitchToVisualLineMode", ["vim::Down", { "display_lines": true }]]],
+        "ctrl-up": "vim::ScrollUp",
+        "ctrl-down": "vim::ScrollDown",
+        "ctrl-shift-up": ["action::Sequence", ["vim::SwitchToVisualLineMode", ["vim::ScrollUp", { "display_lines": true }]]],
+        "ctrl-shift-down": ["action::Sequence", ["vim::SwitchToVisualLineMode", ["vim::ScrollDown", { "display_lines": true }]]],
+        "alt-up": "editor::MoveLineUp",
+        "alt-down": "editor::MoveLineDown",
+        "alt-shift-up": "editor::DuplicateLineUp",
+        "alt-shift-down": "editor::DuplicateLineDown",
+        "alt-ctrl-up": ["editor::AddSelectionAbove", { "skip_soft_wrap": true }], // Insert Cursor Above
+        "alt-ctrl-down": ["editor::AddSelectionBelow", { "skip_soft_wrap": true }], // Insert Cursor Below
+        "alt-ctrl-shift-up": null,
+        "alt-ctrl-shift-down": null,
+      }
+    },
+  // | (ctrl) | (alt) | (shift) | `left`/`right`| movement
+    { "context": "Editor && !menu",
+      "bindings": {
+        "left": ["vim::Left", { "display_lines": true }],
+        "right": ["vim::Right", { "display_lines": true }],
+        "shift-left": ["action::Sequence", ["vim::SwitchToVisualMode", ["vim::Left", { "display_lines": true }]]],
+        "shift-right": ["action::Sequence", ["vim::SwitchToVisualMode", ["vim::Right", { "display_lines": true }]]],
+        "ctrl-left": ["action::Sequence", ["vim::Left", ["vim::PreviousWordEnd", { "ignore_punctuation": false }], "vim::Right"]],
+        "ctrl-right": ["action::Sequence", ["vim::Right", ["vim::NextWordStart", { "ignore_punctuation": false }], "vim::Left"]],
+        "ctrl-shift-left": ["action::Sequence", ["vim::SwitchToVisualMode", "vim::PreviousWordStart"]],
+        "ctrl-shift-right": ["action::Sequence", ["vim::SwitchToVisualMode", "vim::NextWordEnd"]],
+        "alt-left": null,
+        "alt-right": null,
+        "alt-shift-left": "vim::SelectSmallerSyntaxNode", // Shrink selection
+        "alt-shift-right": "vim::SelectLargerSyntaxNode", // Expand selection
+        "alt-ctrl-left": null,
+        "alt-ctrl-right": null,
+        "alt-ctrl-shift-left": null,
+        "alt-ctrl-shift-right": null,
+      }
+    },
+    { "context": "BufferSearchBar && !in_replace", "bindings": { "left": "editor::MoveLeft", "right": "editor::MoveRight", }},// Search and Replace
+  // | (ctrl) | (alt) | (shift) | `home`/`end`  | movement
+    { "context": "Editor",
+      "bindings": {
+        "home": "vim::StartOfLine",
+        "end": "vim::EndOfLine",
+        "shift-home": ["action::Sequence", ["vim::SwitchToVisualMode", "vim::StartOfLine"]],
+        "shift-end": ["action::Sequence", ["vim::SwitchToVisualMode", "vim::EndOfLine"]],
+        "ctrl-home": "vim::StartOfDocument",
+        "ctrl-end": "vim::EndOfDocument",
+        "ctrl-shift-home": ["action::Sequence", ["vim::SwitchToVisualLineMode", "vim::StartOfDocument"]],
+        "ctrl-shift-end": ["action::Sequence", ["vim::SwitchToVisualLineMode", "vim::EndOfDocument"]],
+        "alt-home": null,
+        "alt-end": null,
+        "alt-shift-home": null,
+        "alt-shift-end": null,
+        "alt-ctrl-home": null,
+        "alt-ctrl-end": null,
+        "alt-ctrl-shift-home": null,
+        "alt-ctrl-shift-end": null,
+      }
+    },
+    // Workspace, but should be a g code
+    // "ctrl-shift-x": "zed::Extensions",
+  // -----------------------------------------------------------------------------------------
+  // edit_prediction/showing_*
+    {
+      "context": "Editor && edit_prediction && edit_prediction_mode == eager && !showing_completions",
+      "use_key_equivalents": true,
+      "bindings": {
+        "tab": "editor::AcceptEditPrediction",
+      },
+    },
+    {
+      "context": "Editor && showing_signature_help && !showing_completions",
+      "use_key_equivalents": true,
+      "bindings": {
+        "up": "editor::SignatureHelpPrevious",
+        "down": "editor::SignatureHelpNext",
+      },
+    },
+    {
+      "context": "Editor && showing_code_actions",
+      "use_key_equivalents": true,
+      "bindings": {
+        "enter": "editor::ConfirmCodeAction",
+      },
+    },
+    {
+      "context": "Editor && (showing_code_actions || showing_completions)",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-p": "editor::ContextMenuPrevious",
+        "up": "editor::ContextMenuPrevious",
+        "ctrl-n": "editor::ContextMenuNext",
+        "down": "editor::ContextMenuNext",
+        "pageup": "editor::ContextMenuFirst",
+        "pagedown": "editor::ContextMenuLast",
+      },
+    },
+  // inline_input
+    {
+      "context": "Editor && inline_input",
+      "use_key_equivalents": true,
+      "bindings": {
+        "enter": "menu::Confirm",
+      }
+    },
+  // menu
+    {
+      "context": "Picker || menu",
+      "use_key_equivalents": true,
+      "bindings": {
+        "up": "menu::SelectPrevious",
+        "down": "menu::SelectNext",
+      },
+    },
+    {
+      "context": "menu",
+      "bindings": {
+        "right": "menu::SelectChild",
+        "left": "menu::SelectParent",
+      },
+    },
+  // jupyter
+    {
+      "context": "Editor && jupyter",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-shift-enter": "repl::Run",
+        "ctrl-alt-enter": "repl::RunInPlace",
+      },
+    },
+  // showing_completions
+    {
+      "context": "Editor && showing_completions",
+      "use_key_equivalents": true,
+      "bindings": {
+        "enter": "editor::ConfirmCompletion",
+        "shift-enter": "editor::ConfirmCompletionReplace",
+        "tab": "editor::ComposeCompletion",
+      }
+    },
+    {
+      "context": "Editor && in_snippet && has_next_tabstop && !showing_completions",
+      "use_key_equivalents": true,
+      "bindings": {
+        "tab": "editor::NextSnippetTabstop",
+      }
+    },
+  // in_snippet
+    {
+      "context": "Editor && in_snippet && has_previous_tabstop && !showing_completions",
+      "use_key_equivalents": true,
+      "bindings": {
+        "shift-tab": "editor::PreviousSnippetTabstop",
+      }
+    },
+  // -----------------------------------------------------------------------------------------
+  // AcpThread
+    {
+      "context": "AcpThread > ModeSelector",
+      "bindings": {
+        "ctrl-enter": "menu::Confirm",
+      },
+    },
+    {
+      "context": "AcpThread",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-n": "agent::NewThread",
+        "ctrl--": "pane::GoBack",
+        "shift-alt-l": "agent::ManageSkills",
+        "shift-alt-p": "agent::ManageProfiles",
+        "ctrl-i": "agent::ToggleProfileSelector",
+        "shift-tab": "agent::CycleModeSelector",
+        "shift-alt-/": "agent::ToggleModelSelector",
+        "alt-tab": "agent::CycleFavoriteModels",
+        // `alt-l` is provided as an alternative to `alt-tab` as the latter breaks on Windows under the `AcpThread` context
+        "alt-l": "agent::CycleFavoriteModels",
+        "shift-alt-escape": "agent::ExpandMessageEditor",
+        "ctrl-shift-.": "agent::AddSelectionToThread",
+        "shift-alt-q": "agent::AllowAlways",
+        "shift-alt-a": "agent::AllowOnce",
+        "ctrl-alt-a": "agent::OpenPermissionDropdown",
+        "shift-alt-x": "agent::RejectOnce",
+        "pageup": "agent::ScrollOutputPageUp",
+        "pagedown": "agent::ScrollOutputPageDown",
+        "home": "agent::ScrollOutputToTop",
+        "end": "agent::ScrollOutputToBottom",
+        "up": "agent::ScrollOutputLineUp",
+        "down": "agent::ScrollOutputLineDown",
+        "shift-pageup": "agent::ScrollOutputToPreviousMessage",
+        "shift-pagedown": "agent::ScrollOutputToNextMessage",
+        "ctrl-alt-pageup": "agent::ScrollOutputPageUp",
+        "ctrl-alt-pagedown": "agent::ScrollOutputPageDown",
+        "ctrl-alt-home": "agent::ScrollOutputToTop",
+        "ctrl-alt-end": "agent::ScrollOutputToBottom",
+        "ctrl-alt-up": "agent::ScrollOutputLineUp",
+        "ctrl-alt-down": "agent::ScrollOutputLineDown",
+        "ctrl-alt-shift-pageup": "agent::ScrollOutputToPreviousMessage",
+        "ctrl-alt-shift-pagedown": "agent::ScrollOutputToNextMessage",
+        "ctrl-f": "agent::ToggleSearch",
+        "f3": "agent::SelectNextThreadMatch",
+        "shift-f3": "agent::SelectPreviousThreadMatch",
+        "alt-c": "search::ToggleCaseSensitive",
+        "alt-w": "search::ToggleWholeWord",
+        "alt-r": "search::ToggleRegex",
+      },
+    },
+    {
+      "context": "AcpThread > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-f": "agent::ToggleSearch",
+        "ctrl-alt-pageup": "agent::ScrollOutputPageUp",
+        "ctrl-alt-pagedown": "agent::ScrollOutputPageDown",
+        "ctrl-alt-home": "agent::ScrollOutputToTop",
+        "ctrl-alt-end": "agent::ScrollOutputToBottom",
+        "ctrl-alt-up": "agent::ScrollOutputLineUp",
+        "ctrl-alt-down": "agent::ScrollOutputLineDown",
+        "ctrl-alt-shift-pageup": "agent::ScrollOutputToPreviousMessage",
+        "ctrl-alt-shift-pagedown": "agent::ScrollOutputToNextMessage",
+        "ctrl-shift-r": "agent::OpenAgentDiff",
+        "ctrl-shift-d": "git::Diff",
+        "shift-alt-y": "agent::KeepAll",
+        "shift-alt-z": "agent::RejectAll",
+        "shift-alt-u": "agent::UndoLastReject",
+        "ctrl-enter": "agent::ChatWithFollow",
+        "ctrl-shift-enter": "agent::SendImmediately",
+        "ctrl-shift-alt-enter": "agent::SendNextQueuedMessage",
+        "ctrl-shift-backspace": "agent::RemoveFirstQueuedMessage",
+        "ctrl-alt-e": "agent::EditFirstQueuedMessage",
+        "ctrl-alt-s": "agent::ToggleSteerFirstQueuedMessage",
+        "ctrl-alt-backspace": "agent::ClearMessageQueue",
+        "ctrl-shift-v": "agent::PasteRaw",
+        "ctrl-i": "agent::ToggleProfileSelector",
+        "shift-tab": "agent::CycleModeSelector",
+        // `alt-l` is provided as an alternative to `alt-tab` as the latter breaks on Windows under the `AcpThread > Editor` context
+        "alt-tab": "agent::CycleFavoriteModels",
+        "alt-l": "agent::CycleFavoriteModels",
+        "ctrl-;": "agent::OpenAddContextMenu",
+        "ctrl-alt-k": "agent::ToggleThinkingMode",
+        "ctrl-alt-'": "agent::ToggleThinkingEffortMenu",
+        "ctrl-'": "agent::CycleThinkingEffort",
+        "ctrl-alt-.": "agent::ToggleFastMode",
+        "ctrl-alt-]": "agent::CycleResponseSpeed",
+      },
+    },
+    {
+      "context": "AcpThread > Editor && start_of_input",
+      "use_key_equivalents": true,
+      "bindings": {
+        "pageup": "agent::ScrollOutputPageUp",
+        "ctrl-pageup": "agent::ScrollOutputPageUp",
+        "ctrl-home": "agent::ScrollOutputToTop",
+      },
+    },
+    {
+      "context": "AcpThread > Editor && end_of_input",
+      "use_key_equivalents": true,
+      "bindings": {
+        "pagedown": "agent::ScrollOutputPageDown",
+        "ctrl-pagedown": "agent::ScrollOutputPageDown",
+        "ctrl-end": "agent::ScrollOutputToBottom",
+      },
+    },
+    {
+      "context": "AcpThread > Editor && mode == full",
+      "use_key_equivalents": true,
+      "bindings": {
+        "alt-enter": "editor::OpenExcerpts",
+      },
+    },
+    {
+      "context": "AcpThread > Editor && !use_modifier_to_send",
+      "use_key_equivalents": true,
+      "bindings": {
+        "enter": "agent::Chat",
+      },
+    },
+    {
+      "context": "AcpThread > Editor && use_modifier_to_send",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-enter": "agent::Chat",
+        "enter": "editor::Newline",
+      },
+    },
+  // AcpThreadSearchBar
+    {
+      "context": "AcpThreadSearchBar",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "agent::DismissThreadSearch",
+        "enter": "agent::SelectNextThreadMatch",
+        "shift-enter": "agent::SelectPreviousThreadMatch",
+        "ctrl-f": "search::FocusSearch",
+      },
+    },
+    {
+      "context": "AcpThreadSearchBar > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "shift-enter": "agent::SelectPreviousThreadMatch",
+      },
+    },
+  // AgentDiff
+    {
+      "context": "AgentDiff",
+      "use_key_equivalents": true,
+      "bindings": {
+        "alt-y": "agent::Keep",
+        "ctrl-alt-y": "agent::Keep",
+        "ctrl-alt-z": "agent::Reject",
+        "shift-alt-y": "agent::KeepAll",
+        "shift-alt-z": "agent::RejectAll",
+      },
+    },
+  // AgentFeedbackMessageEditor
+    {
+      "context": "AgentFeedbackMessageEditor > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "menu::Cancel",
+        "enter": "menu::Confirm",
+        "alt-enter": "editor::Newline",
+      },
+    },
+  // AgentPanel
+      {
+        "context": "AgentPanel",
+        "use_key_equivalents": true,
+        "bindings": {
+          "ctrl-n": "agent::NewThread",
+          "shift-alt-c": "agent::OpenSettings",
+          "shift-alt-i": "agent::ToggleOptionsMenu",
+          "ctrl-shift-alt-n": "agent::ToggleNewThreadMenu",
+          "ctrl-shift-e": "project_panel::ToggleFocus",
+          "ctrl-tab": "agents_sidebar::ToggleThreadSwitcher",
+          "ctrl-shift-tab": ["agents_sidebar::ToggleThreadSwitcher", { "select_last": true }],
+        },
+      },
+  // ApplicationMenu
+    {
+      "context": "ApplicationMenu",
+      "use_key_equivalents": true,
+      "bindings": {
+        "f10": "menu::Cancel",
+        "left": "app_menu::ActivateMenuLeft",
+        "right": "app_menu::ActivateMenuRight",
+      },
+    },
+  // AskPass
+    {
+      "context": "AskPass > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "enter": "menu::Confirm",
+      },
+    },
+  // BreakpointList
+    {
+      "context": "BreakpointList",
+      "use_key_equivalents": true,
+      "bindings": {
+        "space": "debugger::ToggleEnableBreakpoint",
+        "backspace": "debugger::UnsetBreakpoint",
+        "left": "debugger::PreviousBreakpointProperty",
+        "right": "debugger::NextBreakpointProperty",
+      },
+    },
+  // BufferSearchBar
+    {
+      "context": "BufferSearchBar",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "buffer_search::Dismiss",
+        "tab": "buffer_search::FocusEditor",
+        "enter": "search::SelectNextMatch",
+        "shift-enter": "search::SelectPreviousMatch",
+        "ctrl-shift-enter": "editor::ToggleFoldAll",
+        "alt-enter": "search::SelectAllMatches",
+        "ctrl-f": "search::FocusSearch",
+        "ctrl-h": "search::ToggleReplace",
+        "ctrl-l": "search::ToggleSelection",
+        "ctrl-alt-f": "text_finder::Toggle",
+      },
+    },
+    {
+      "context": "BufferSearchBar && in_replace > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "enter": "search::ReplaceNext",
+        "ctrl-enter": "search::ReplaceAll",
+      },
+    },
+    {
+      "context": "BufferSearchBar && !in_replace > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-enter": "editor::Newline",
+        "shift-enter": "search::SelectPreviousMatch",
+      },
+    },
+    {
+      "context": "BufferSearchBar && !in_replace > Editor",
+      "bindings": {
+        "up": "search::PreviousHistoryQuery",
+        "down": "search::NextHistoryQuery",
+      },
+    },
+    { "context": "BufferSearchBar && !in_replace", "bindings": {
+      "escape": "buffer_search::Dismiss",
+      "backspace": "editor::Backspace",
+      "enter": "editor::ConfirmRename",
+    }},
+  // CallHierarchyPicker
+    {
+      "context": "CallHierarchyPicker > Picker > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-k ctrl-h": "call_hierarchy::ToggleDirection",
+        "ctrl-k right": "menu::SelectChild",
+        "ctrl-k left": "menu::SelectParent",
+      },
+    },
+  // ChannelModal
+    {
+      "context": "ChannelModal > Picker > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "tab": "channel_modal::ToggleMode",
+      },
+    },
+  // ConfigureContextServerModal
+    {
+      "context": "ConfigureContextServerModal > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "menu::Cancel",
+        "enter": "editor::Newline",
+        "ctrl-enter": "menu::Confirm",
+      },
+    },
+  // CommandPalette
+    {
+      "context": "CommandPalette || (CommandPalette > Picker > Editor)",
+      "use_key_equivalents": true,
+      "bindings": {
+        "shift-backspace": "command_palette::RemoveSelected",
+      },
+    },
+  // CommitEditor
+    {
+      "context": "CommitEditor > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "git_panel::FocusChanges",
+        "tab": "git_panel::FocusChanges",
+        "shift-tab": "git_panel::FocusChanges",
+        "enter": "editor::Newline",
+        "ctrl-enter": "git::Commit",
+        "ctrl-shift-enter": "git::Amend",
+        "alt-up": "git_panel::FocusChanges",
+        "alt-l": "git::GenerateCommitMessage",
+        "shift-escape": "git::ExpandCommitEditor",
+        "alt-shift-escape": "git::ToggleFillCommitEditor",
+      },
+    },
+  // DebuggerHover
+    {
+      "context": "Editor && DebuggerHover",
+      "bindings": {
+        "escape": "editor::Cancel",
+        "left": "editor::DebuggerHoverCollapseSelected",
+        "down": "editor::DebuggerHoverSelectNext",
+        "up": "editor::DebuggerHoverSelectPrevious",
+        "right": "editor::DebuggerHoverExpandSelected",
+      },
+    },
+    {
+      "context": "Editor && DebuggerHover && VimControl && (vim_mode == normal || vim_mode == helix_normal)",
+      "bindings": {
+        "escape": "editor::Cancel",
+        "left": "editor::DebuggerHoverCollapseSelected",
+        "down": "editor::DebuggerHoverSelectNext",
+        "up": "editor::DebuggerHoverSelectPrevious",
+        "right": "editor::DebuggerHoverExpandSelected"
+      }
+    },
+  // DebuggerHoverMenu
+    {
+      "context": "DebuggerHoverMenu",
+      "bindings": {
+        "enter": "menu::Confirm",
+        "escape": "menu::Cancel",
+        "up": "menu::SelectPrevious",
+        "down": "menu::SelectNext",
+        "home": "menu::SelectFirst",
+        "end": "menu::SelectLast",
+      },
+    },
+  // DebugConsole
+    {
+      "context": "DebugConsole > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "enter": "menu::Confirm",
+        "alt-enter": "console::WatchExpression",
+      },
+    },
+  // DebugPanel
+    {
+      "context": "DebugPanel",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-t": "debugger::ToggleThreadPicker",
+        "ctrl-i": "debugger::ToggleSessionPicker",
+        "shift-alt-escape": "debugger::ToggleExpandItem",
+      },
+    },
+  // Diagnostics
+    {
+      "context": "Diagnostics",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-r": "diagnostics::ToggleDiagnosticsRefresh",
+      },
+    },
+  // EditPredictionContext
+    {
+      "context": "EditPredictionContext > Editor",
+      "bindings": {
+        "alt-left": "dev::EditPredictionContextGoBack",
+        "alt-right": "dev::EditPredictionContextGoForward",
+      },
+    },
+  // FileFinder
+    {
+      "context": "FileFinder || (FileFinder > Picker > Editor)",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-p": "file_finder::Toggle",
+        "ctrl-shift-i": "search::ToggleIncludeIgnored",
+      },
+    },
+  // GitBranchSelector
+    {
+      "context": "GitBranchSelector || (GitBranchSelector > Picker > Editor)",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-shift-backspace": "branch_picker::DeleteBranch",
+        "ctrl-alt-shift-backspace": "branch_picker::ForceDeleteBranch",
+        "ctrl-shift-i": "branch_picker::CycleBranchFilter",
+        "ctrl-k": "branch_picker::ToggleFilterMenu",
+      },
+    },
+    {
+      "context": "GitBranchSelector || (GitBranchSelector > Picker > Editor)",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-shift-backspace": "branch_picker::DeleteBranch",
+        "ctrl-alt-shift-backspace": "branch_picker::ForceDeleteBranch",
+        "ctrl-shift-i": "branch_picker::CycleBranchFilter",
+        "ctrl-k": "branch_picker::ToggleFilterMenu",
+      },
+    },
+  // GitCommit
+    {
+      "context": "GitCommit > Editor && mode == auto_height",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "menu::Cancel",
+        "enter": "editor::Newline",
+        "ctrl-enter": "git::Commit",
+        "ctrl-shift-enter": "git::Amend",
+        "alt-l": "git::GenerateCommitMessage",
+      },
+    },
+  // GitDiff
+    {
+      "context": "GitDiff > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-enter": "git::Commit",
+        "ctrl-shift-enter": "git::Amend",
+        "ctrl-space": "git::StageAll",
+        "ctrl-shift-space": "git::UnstageAll",
+        "ctrl-k ctrl-r": "git::RestoreAndNext",
+      },
+    },
+  // GitGraph
+    {
+      "context": "GitGraph || GitGraphSearchBar > Editor",
+      "bindings": {
+        "tab": "git_graph::FocusNextTabStop",
+        "shift-tab": "git_graph::FocusPreviousTabStop",
+      }
+    },
+  // GitPanel
+    {
+      "context": "GitPanel",
+      "bindings": {
+        "ctrl-1": "git_panel::ActivateChangesTab",
+        "ctrl-2": "git_panel::ActivateHistoryTab",
+      },
+    },
+    {
+      "context": "GitPanel && (ChangesList || HistoryList) && !GitBranchSelector && !GitRepositorySelector",
+      "use_key_equivalents": true,
+      "bindings": {
+        "up": "menu::SelectPrevious",
+        "down": "menu::SelectNext",
+        "shift-up": "menu::SelectPrevious",
+        "shift-down": "menu::SelectNext",
+        "enter": "menu::Confirm",
+        "escape": "menu::Cancel",
+      },
+    },
+    {
+      "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
+      "use_key_equivalents": true,
+      "bindings": {
+        "up": "git_panel::PreviousEntry",
+        "down": "git_panel::NextEntry",
+        "left": "git_panel::CollapseSelectedEntry",
+        "right": "git_panel::ExpandSelectedEntry",
+        "alt-y": "git::StageFile",
+        "shift-alt-y": "git::UnstageFile",
+        "space": "git::ToggleStaged",
+        "shift-space": "git::StageRange",
+        "shift-alt-c": "workspace::CopyPath",
+        "ctrl-k ctrl-shift-c": "workspace::CopyRelativePath",
+        "tab": "git_panel::FocusEditor",
+        "shift-tab": "git_panel::FocusEditor",
+        "alt-enter": "menu::SecondaryConfirm",
+        "delete": ["git::RestoreFile", { "skip_prompt": false }],
+        "backspace": ["git::RestoreFile", { "skip_prompt": false }],
+        "shift-delete": ["git::RestoreFile", { "skip_prompt": false }],
+        "ctrl-backspace": ["git::RestoreFile", { "skip_prompt": false }],
+        "ctrl-delete": ["git::RestoreFile", { "skip_prompt": false }],
+      },
+    },
+    {
+      "context": "GitPanel && CommitEditor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "git::Cancel",
+      },
+    },
+    {
+      "context": "GitPanel",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-g ctrl-g": "git::Fetch",
+        "ctrl-g up": "git::Push",
+        "ctrl-g down": "git::Pull",
+        "ctrl-g shift-down": "git::PullRebase",
+        "ctrl-g shift-up": "git::ForcePush",
+        "ctrl-g d": "git::Diff",
+        "ctrl-g backspace": "git::RestoreTrackedFiles",
+        "ctrl-g shift-backspace": "git::TrashUntrackedFiles",
+        "ctrl-space": "git::StageAll",
+        "ctrl-shift-space": "git::UnstageAll",
+        "ctrl-enter": "git::Commit",
+        "ctrl-shift-enter": "git::Amend",
+      },
+    },
+  // GitPicker
+    {
+      "context": "GitPicker",
+      "bindings": {
+        "alt-1": "git_picker::ActivateBranchesTab",
+        "alt-2": "git_picker::ActivateStashTab",
+      },
+    },
+  // ImageViewer
+    {
+      "context": "ImageViewer",
+      "bindings": {
+        "ctrl-=": "image_viewer::ZoomIn",
+        "ctrl-+": "image_viewer::ZoomIn",
+        "ctrl--": "image_viewer::ZoomOut",
+        "ctrl-0": "image_viewer::ResetZoom",
+        "ctrl-1": "image_viewer::ZoomToActualSize",
+        "ctrl-k r": "editor::RevealInFileManager",
+        "ctrl-shift-0": "image_viewer::FitToView",
+      },
+    },
+  // KeybindEditorModal
+    {
+      "context": "KeybindEditorModal",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-enter": "menu::Confirm",
+        "escape": "menu::Cancel",
+      },
+    },
+    {
+      "context": "KeybindEditorModal > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "up": "menu::SelectPrevious",
+        "down": "menu::SelectNext",
+      },
+    },
+  // KeymapEditor
+    {
+      "context": "KeymapEditor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-f": "search::FocusSearch",
+        "alt-f": "keymap_editor::ToggleKeystrokeSearch",
+        "alt-c": "keymap_editor::ToggleConflictFilter",
+        "enter": "keymap_editor::EditBinding",
+        "alt-enter": "keymap_editor::CreateBinding",
+        "ctrl-k": "keymap_editor::OpenCreateKeybindingModal",
+        "ctrl-c": "keymap_editor::CopyAction",
+        "ctrl-shift-c": "keymap_editor::CopyContext",
+        "ctrl-t": "keymap_editor::ShowMatchingKeybinds",
+        "ctrl-e": "zed::OpenKeymapFile",
+      },
+    },
+  // KeystrokeInput
+    {
+      "context": "KeystrokeInput",
+      "use_key_equivalents": true,
+      "bindings": {
+        "enter": "keystroke_input::StartRecording",
+        "escape escape escape": "keystroke_input::StopRecording",
+        "delete": "keystroke_input::ClearKeystrokes",
+      },
+    },
+  // LspCommandSelector
+    {
+      "context": "LspCommandSelector > Picker > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "tab": "lsp_command_selector::ToggleArgumentsFocus",
+      },
+    },
+  // MarkdownPreview
+    {
+      "context": "MarkdownPreview", "use_key_equivalents": true,
+      "bindings": {
+        "pageup": "markdown::ScrollPageUp",                 "pagedown": "markdown::ScrollPageDown",
+        "up": "markdown::ScrollUp",                         "down": "markdown::ScrollDown",
+        "alt-up": "markdown::ScrollUpByItem",               "alt-down": "markdown::ScrollDownByItem",
+        "ctrl-home": "markdown::ScrollToTop",               "ctrl-end": "markdown::ScrollToBottom",
+        "g g": "markdown::ScrollToTop",                     "g e": "markdown::ScrollToBottom",
+        "ctrl-w": "markdown::CloseAndReturnToEditor",
+        "find": "buffer_search::Deploy",
+        "ctrl-f": "buffer_search::Deploy",
+        "/": "buffer_search::Deploy",
+      },
+    },
+  // OutlinePanel
+    {
+      "context": "OutlinePanel && not_editing",
+      "use_key_equivalents": true,
+      "bindings": {
+        "left": "outline_panel::CollapseSelectedEntry",
+        "right": "outline_panel::ExpandSelectedEntry",
+        "shift-alt-c": "workspace::CopyPath",
+        "ctrl-shift-alt-c": "workspace::CopyRelativePath",
+        "ctrl-alt-r": "outline_panel::RevealInFileManager",
+        "space": "outline_panel::OpenSelectedEntry",
+        "shift-down": "menu::SelectNext",
+        "shift-up": "menu::SelectPrevious",
+        "alt-enter": "editor::OpenExcerpts",
+        "ctrl-alt-enter": "editor::OpenExcerptsSplit",
+      },
+    },
+  // Picker
+    {
+      "context": "Picker > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "menu::Cancel",
+        "up": "menu::SelectPrevious",
+        "down": "menu::SelectNext",
+        "tab": "picker::ConfirmCompletion",
+        "alt-enter": ["picker::ConfirmInput", { "secondary": false }],
+        // Picker bindings (TogglePreview, SetPreviewRight/Below/Hidden,
+        // ToggleActionsMenu) live in keymaps/specific-overrides.json, which is
+        // loaded after the base keymap so they win over conflicting base-keymap
+        // Editor bindings.
+      },
+    },
+  // ProjectPanel
+    {
+      "context": "ProjectPanel",
+      "use_key_equivalents": true,
+      "bindings": {
+        "left": "project_panel::CollapseSelectedEntry",
+        "ctrl-left": "project_panel::CollapseAllEntries",
+        "right": "project_panel::ExpandSelectedEntry",
+        "ctrl-right": "project_panel::ExpandAllEntries",
+        "ctrl-n": "project_panel::NewFile",
+        "alt-n": "project_panel::NewDirectory",
+        "ctrl-x": "project_panel::Cut",
+        "ctrl-insert": "project_panel::Copy",
+        "ctrl-c": "project_panel::Copy",
+        "shift-insert": "project_panel::Paste",
+        "ctrl-v": "project_panel::Paste",
+        "shift-alt-c": "workspace::CopyPath",
+        "ctrl-k ctrl-shift-c": "workspace::CopyRelativePath",
+        "ctrl-z": "project_panel::Undo",
+        "ctrl-shift-z": "project_panel::Redo",
+        "enter": "project_panel::Rename",
+        "f2": "project_panel::Rename",
+        "backspace": ["project_panel::Trash", { "skip_prompt": false }],
+        "delete": ["project_panel::Trash", { "skip_prompt": false }],
+        "shift-delete": ["project_panel::Delete", { "skip_prompt": false }],
+        "ctrl-backspace": ["project_panel::Delete", { "skip_prompt": false }],
+        "ctrl-delete": ["project_panel::Delete", { "skip_prompt": false }],
+        "ctrl-alt-r": "project_panel::RevealInFileManager",
+        "ctrl-shift-enter": "workspace::OpenWithSystem",
+        "alt-d": "project_panel::CompareMarkedFiles",
+        "ctrl-k ctrl-shift-f": "project_panel::NewSearchInDirectory",
+        "menu": "project_panel::OpenContextMenu",
+        "shift-f10": "project_panel::OpenContextMenu",
+        "shift-down": "menu::SelectNext",
+        "shift-up": "menu::SelectPrevious",
+        "escape": "menu::Cancel",
+      },
+    },
+    {
+      "context": "ProjectPanel && not_editing",
+      "use_key_equivalents": true,
+      "bindings": {
+        "space": "project_panel::Open",
+      },
+    },
+  // ProjectSearchBar
+    {
+      "context": "ProjectSearchBar && !in_replace",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-enter": "project_search::SearchInNew",
+      },
+    },
+    {
+      "context": "ProjectSearchBar",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "project_search::ToggleFocus",
+        "ctrl-shift-f": "search::FocusSearch",
+        "ctrl-shift-h": "search::ToggleReplace",
+        "alt-r": "search::ToggleRegex", // vscode
+        "ctrl-alt-f": "project_search::OpenTextFinder",
+      },
+    },
+    {
+      "context": "ProjectSearchBar > Editor",
+      "bindings": {
+        "up": "search::PreviousHistoryQuery",
+        "down": "search::NextHistoryQuery",
+      },
+    },
+    {
+      "context": "ProjectSearchBar && in_replace > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "enter": "search::ReplaceNext",
+        "ctrl-alt-enter": "search::ReplaceAll",
+      },
+    },
+    {
+      "context": "ProjectSearchBar && !in_replace > Editor",
+      "bindings": {
+        "ctrl-enter": "editor::Newline",
+      },
+    },
+  // ProjectSearchView
+    {
+      "context": "ProjectSearchView",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "project_search::ToggleFocus",
+        "ctrl-shift-h": "search::ToggleReplace",
+        "alt-r": "search::ToggleRegex", // vscode
+        "ctrl-alt-f": "project_search::OpenTextFinder",
+      },
+    },
+  // RecentProjects
+    {
+      "context": "RecentProjects || (RecentProjects > Picker > Editor)",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-k": "recent_projects::ToggleActionsMenu",
+        "ctrl-k ctrl-o": "workspace::Open",
+        "ctrl-shift-a": "workspace::AddFolderToProject",
+        "shift-backspace": "recent_projects::RemoveSelected",
+        "ctrl-shift-enter": "recent_projects::AddToWorkspace",
+      },
+    },
+  // RunModal
+    {
+      "context": "RunModal",
+      "bindings": {
+        "alt-1": "new_process_modal::ActivateTaskTab",
+        "alt-2": "new_process_modal::ActivateDebugTab",
+        "alt-3": "new_process_modal::ActivateAttachTab",
+        "alt-4": "new_process_modal::ActivateLaunchTab",
+      },
+    },
+    {
+      "context": "RunModal", "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-tab": "pane::ActivateNextItem", "ctrl-shift-tab": "pane::ActivatePreviousItem",
+      },
+    },
+  // SettingsWindow
+    {
+      // Handled under a more specific context to avoid conflicts with the
+      // `OpenCurrentFile` keybind from the settings UI
+      "context": "!SettingsWindow",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-,": "zed::OpenSettings",
+      },
+    },
+    {
+      "context": "SettingsWindow",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-w": "workspace::CloseWindow",
+        "escape": "workspace::CloseWindow",
+        "ctrl-m": "settings_editor::Minimize",
+        "ctrl-f": "search::FocusSearch",
+        "ctrl-,": "settings_editor::OpenCurrentFile",
+        "left": "settings_editor::ToggleFocusNav",
+        "ctrl-shift-e": "settings_editor::ToggleFocusNav",
+        // todo(settings_ui): cut this down based on the max files and overflow UI
+        "ctrl-1": ["settings_editor::FocusFile", 0],
+        "ctrl-2": ["settings_editor::FocusFile", 1],
+        "ctrl-3": ["settings_editor::FocusFile", 2],
+        "ctrl-4": ["settings_editor::FocusFile", 3],
+        "ctrl-5": ["settings_editor::FocusFile", 4],
+        "ctrl-6": ["settings_editor::FocusFile", 5],
+        "ctrl-7": ["settings_editor::FocusFile", 6],
+        "ctrl-8": ["settings_editor::FocusFile", 7],
+        "ctrl-9": ["settings_editor::FocusFile", 8],
+        "ctrl-0": ["settings_editor::FocusFile", 9],
+        "ctrl-pageup": "settings_editor::FocusPreviousFile",
+        "ctrl-pagedown": "settings_editor::FocusNextFile",
+      },
+    },
+    {
+      "context": "SettingsWindow > NavigationMenu",
+      "use_key_equivalents": true,
+      "bindings": {
+        "up": "settings_editor::FocusPreviousNavEntry",
+        "shift-tab": "settings_editor::FocusPreviousNavEntry",
+        "down": "settings_editor::FocusNextNavEntry",
+        "tab": "settings_editor::FocusNextNavEntry",
+        "right": "settings_editor::ExpandNavEntry",
+        "left": "settings_editor::CollapseNavEntry",
+        "pageup": "settings_editor::FocusPreviousRootNavEntry",
+        "pagedown": "settings_editor::FocusNextRootNavEntry",
+        "home": "settings_editor::FocusFirstNavEntry",
+        "end": "settings_editor::FocusLastNavEntry",
+      },
+    },
+  // StashDiff
+    {
+      "context": "StashDiff > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-space": "git::ApplyCurrentStash",
+        "ctrl-shift-space": "git::PopCurrentStash",
+        "ctrl-shift-backspace": "git::DropCurrentStash",
+      },
+    },
+  // StashList
+    {
+      "context": "StashList || (StashList > Picker > Editor)",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-shift-backspace": "stash_picker::DropStashItem",
+        "ctrl-shift-v": "stash_picker::ShowStashItem",
+      },
+    },
+  // TableView
+    {
+      "context": "TableView",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "tabular_data::ClearSelection",
+
+        "           up":        ["tabular_data::MoveFocusedCell", { "direction": "up" }],
+        "           down":      ["tabular_data::MoveFocusedCell", { "direction": "down" }],
+        "      ctrl-up":        ["tabular_data::MoveFocusedCell", { "direction": "up", "unit": "edge" }],
+        "      ctrl-down":      ["tabular_data::MoveFocusedCell", { "direction": "down", "unit": "edge" }],
+        "     shift-up":        ["tabular_data::ExtendSelection", { "direction": "up" }],
+        "     shift-down":      ["tabular_data::ExtendSelection", { "direction": "down" }],
+        "ctrl-shift-up":        ["tabular_data::ExtendSelection", { "direction": "up", "unit": "edge" }],
+        "ctrl-shift-down":      ["tabular_data::ExtendSelection", { "direction": "down", "unit": "edge" }],
+
+        "           left":      ["tabular_data::MoveFocusedCell", { "direction": "left" }],
+        "           right":     ["tabular_data::MoveFocusedCell", { "direction": "right" }],
+        "      ctrl-left":      ["tabular_data::MoveFocusedCell", { "direction": "left", "unit": "edge" }],
+        "      ctrl-right":     ["tabular_data::MoveFocusedCell", { "direction": "right", "unit": "edge" }],
+        "     shift-left":      ["tabular_data::ExtendSelection", { "direction": "left" }],
+        "     shift-right":     ["tabular_data::ExtendSelection", { "direction": "right" }],
+        "ctrl-shift-left":      ["tabular_data::ExtendSelection", { "direction": "left", "unit": "edge" }],
+        "ctrl-shift-right":     ["tabular_data::ExtendSelection", { "direction": "right", "unit": "edge" }],
+
+        "           pageup":    ["tabular_data::MoveFocusedCell", { "direction": "up", "unit": "page" }],
+        "           pagedown":  ["tabular_data::MoveFocusedCell", { "direction": "down", "unit": "page" }],
+        "     shift-pageup":    ["tabular_data::ExtendSelection", { "direction": "up", "unit": "page" }],
+        "     shift-pagedown":  ["tabular_data::ExtendSelection", { "direction": "down", "unit": "page" }],
+
+        "           home":      ["tabular_data::MoveFocusedCell", { "direction": "left", "unit": "edge" }],
+        "           end":       ["tabular_data::MoveFocusedCell", { "direction": "right", "unit": "edge" }],
+        "      ctrl-home":      ["tabular_data::MoveFocusedCell", { "direction": "up", "unit": "edge" }],
+        "      ctrl-end":       ["tabular_data::MoveFocusedCell", { "direction": "down", "unit": "edge" }],
+        "     shift-home":      ["tabular_data::ExtendSelection", { "direction": "left", "unit": "edge" }],
+        "     shift-end":       ["tabular_data::ExtendSelection", { "direction": "right", "unit": "edge" }],
+        "ctrl-shift-home":      ["tabular_data::ExtendSelection", { "direction": "up", "unit": "edge" }],
+        "ctrl-shift-end":       ["tabular_data::ExtendSelection", { "direction": "down", "unit": "edge" }],
+      },
+    },
+  // TabSwitcher
+    {
+      "context": "TabSwitcher",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-shift-tab": "menu::SelectPrevious",
+        "ctrl-up": "menu::SelectPrevious",
+        "ctrl-down": "menu::SelectNext",
+        "ctrl-backspace": "tab_switcher::CloseSelectedItem",
+      },
+    },
+  // Terminal
+    {
+      "context": "Terminal",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-alt-space": "terminal::ShowCharacterPalette",
+        "ctrl-insert": "terminal::Copy",
+        "ctrl-shift-c": "terminal::Copy",
+        "shift-insert": "terminal::Paste",
+        "ctrl-v": "terminal::Paste",
+        "ctrl-shift-v": "terminal::Paste",
+        "ctrl-alt-v": "terminal::PasteText",
+        "ctrl-i": "assistant::InlineAssist",
+        "alt-b": ["terminal::SendText", "\u001bb"],
+        "alt-f": ["terminal::SendText", "\u001bf"],
+        "alt-.": ["terminal::SendText", "\u001b."],
+        "ctrl-delete": ["terminal::SendText", "\u001bd"],
+        "ctrl-n": "workspace::NewTerminal",
+        // Overrides for conflicting keybindings
+        "alt-f4": "workspace::CloseWindow",
+        "ctrl-b": ["terminal::SendKeystroke", "ctrl-b"],
+        "ctrl-c": ["terminal::SendKeystroke", "ctrl-c"],
+        "ctrl-e": ["terminal::SendKeystroke", "ctrl-e"],
+        "ctrl-o": ["terminal::SendKeystroke", "ctrl-o"],
+        "ctrl-w": ["terminal::SendKeystroke", "ctrl-w"],
+        "ctrl-q": ["terminal::SendKeystroke", "ctrl-q"],
+        "ctrl-r": ["terminal::SendKeystroke", "ctrl-r"],
+        "ctrl-backspace": ["terminal::SendKeystroke", "ctrl-w"],
+        "ctrl-shift-a": "editor::SelectAll",
+        "ctrl-shift-f": "buffer_search::Deploy",
+        "ctrl-shift-l": "terminal::Clear",
+        "ctrl-shift-w": "pane::CloseActiveItem",
+        "up": ["terminal::SendKeystroke", "up"],
+        "pageup": ["terminal::SendKeystroke", "pageup"],
+        "down": ["terminal::SendKeystroke", "down"],
+        "pagedown": ["terminal::SendKeystroke", "pagedown"],
+        "escape": ["terminal::SendKeystroke", "escape"],
+        "enter": ["terminal::SendKeystroke", "enter"],
+        "shift-pageup": "terminal::ScrollPageUp",
+        "shift-pagedown": "terminal::ScrollPageDown",
+        "shift-up": "terminal::ScrollLineUp",
+        "shift-down": "terminal::ScrollLineDown",
+        "shift-home": "terminal::ScrollToTop",
+        "shift-end": "terminal::ScrollToBottom",
+        "ctrl-shift-space": "terminal::ToggleViMode",
+        "ctrl-shift-r": "terminal::RerunTask",
+        "ctrl-alt-r": "terminal::RerunTask",
+        "alt-t": "terminal::RerunTask",
+        "ctrl-shift-5": "pane::SplitRight",
+        "ctrl-shift-.": "agent::AddSelectionToThread",
+      },
+    },
+  // ToolchainSelector
+    {
+      "context": "ToolchainSelector",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-shift-a": "toolchain::AddToolchain",
+      },
+    },
+  // VariableList
+    {
+      "context": "VariableList",
+      "use_key_equivalents": true,
+      "bindings": {
+        "left": "variable_list::CollapseSelectedEntry",
+        "right": "variable_list::ExpandSelectedEntry",
+        "enter": "variable_list::EditVariable",
+        "ctrl-c": "variable_list::CopyVariableValue",
+        "ctrl-alt-c": "variable_list::CopyVariableName",
+        "delete": "variable_list::RemoveWatch",
+        "backspace": "variable_list::RemoveWatch",
+        "alt-enter": "variable_list::AddWatch",
+      },
+    },
+  // WorktreePicker
+    {
+      "context": "WorktreePicker || (WorktreePicker > Picker > Editor)",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-shift-backspace": "worktree_picker::DeleteWorktree",
+        "ctrl-alt-shift-backspace": "worktree_picker::ForceDeleteWorktree",
+        "ctrl-shift-,": "zed::OpenWorktreeSetupTasks",
+      },
+    },
+  // ZedPredictModal
+    {
+      "context": "ZedPredictModal",
+      "use_key_equivalents": true,
+      "bindings": {
+        "escape": "menu::Cancel",
+      },
+    },
+  // -----------------------------------------------------------------------------------------------------
+  // ThreadsSidebar
+    {
+      "context": "ThreadsSidebar",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-n": "agents_sidebar::NewThreadInGroup",
+        "left": "menu::SelectParent",
+        "right": "menu::SelectChild",
+        "enter": "menu::Confirm",
+        "ctrl-f": "agents_sidebar::FocusSidebarFilter",
+        "ctrl-g": "agents_sidebar::ToggleThreadHistory",
+        "shift-backspace": "agent::ArchiveSelectedThread",
+        "ctrl-backspace": "agent::RemoveSelectedThread",
+        "ctrl-tab": "agents_sidebar::ToggleThreadSwitcher",
+        "ctrl-shift-tab": ["agents_sidebar::ToggleThreadSwitcher", { "select_last": true }],
+      },
+    },
+    {
+      "context": "ThreadsSidebar && not_searching",
+      "use_key_equivalents": true,
+      "bindings": {
+        "space": "menu::Confirm",
+        "shift-r": "agent::RenameSelectedThread",
+      },
+    },
+  // ThreadSwitcher
+    {
+      "context": "ThreadSwitcher",
+      "bindings": {
+        "ctrl-tab": "agents_sidebar::ToggleThreadSwitcher",
+        "ctrl-shift-tab": ["agents_sidebar::ToggleThreadSwitcher", { "select_last": true }],
+        "ctrl-up": "menu::SelectPrevious",
+        "ctrl-down": "menu::SelectNext",
+      },
+    },
+  // InlineAssistant
+    {
+      "context": "InlineAssistant",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-[": "agent::CyclePreviousInlineAssist",
+        "ctrl-]": "agent::CycleNextInlineAssist",
+        "ctrl-shift-enter": "inline_assistant::ThumbsUpResult",
+        "ctrl-shift-delete": "inline_assistant::ThumbsDownResult",
+      },
+    },
+  // Prompt
+    {
+      "context": "Prompt",
+      "use_key_equivalents": true,
+      "bindings": {
+        "left": "menu::SelectPrevious",
+        "right": "menu::SelectNext",
+        "h": "menu::SelectPrevious",
+        "l": "menu::SelectNext",
+      },
+    },
+  // CollabPanel
+    {
+      "context": "CollabPanel && not_editing",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-backspace": "collab_panel::Remove",
+        "space": "menu::Confirm",
+      },
+    },
+    {
+      "context": "CollabPanel",
+      "use_key_equivalents": true,
+      "bindings": {
+        "alt-up": "collab_panel::MoveChannelUp",
+        "alt-down": "collab_panel::MoveChannelDown",
+        "alt-enter": "collab_panel::OpenSelectedChannelNotes",
+        "shift-enter": "collab_panel::ToggleSelectedChannelFavorite",
+      },
+    },
+    {
+      "context": "(CollabPanel && editing) > Editor",
+      "use_key_equivalents": true,
+      "bindings": {
+        "space": "collab_panel::InsertSpace",
+      },
+    },
+  // ChannelModal
+    {
+      "context": "ChannelModal",
+      "use_key_equivalents": true,
+      "bindings": {
+        "tab": "channel_modal::ToggleMode",
+      },
+    },
+  // AgentPanel
+    {
+      "context": "AgentPanel > Terminal",
+      "use_key_equivalents": true,
+      "bindings": {
+        "ctrl-f": "agent::ToggleSearch",
+        "ctrl-n": "agent::NewThread",
+      },
+    },
+  // -----------------------------------------------------------------------------------------------------
+  // Characters to use
+    // "^": "vim::FirstNonWhitespace",
+    // "_": "vim::StartOfLineDownward",
+    // "g _": "vim::EndOfLineDownward",
+    // hjkl, ctrl-j, ctrl-m, $, 0, b
+    // "ctrl-shift-\\":
+  // Motions to bind
+    //
+    // "project_panel::CollapseAllEntries"
+    // "editor::MoveToEnclosingBracket",
+    // "vim::PushReplaceWithRegister"
+    //         "`": "vim::ConvertToLowerCase",
+    //         "alt-`": "vim::ConvertToUpperCase",
+    //         "ctrl-w d": "editor::GoToDefinitionSplit",
+    //         "ctrl-w g d": "editor::GoToDefinitionSplit",
+    //         "ctrl-w ]": "editor::GoToDefinitionSplit",
+    //         "ctrl-w ctrl-]": "editor::GoToDefinitionSplit",
+    //         "ctrl-w shift-d": "editor::GoToTypeDefinitionSplit",
+    //         "ctrl-w g shift-d": "editor::GoToTypeDefinitionSplit",
+    //         "ctrl-w space": "editor::OpenExcerptsSplit",
+    //         "ctrl-w g space": "editor::OpenExcerptsSplit",
+    //         "ctrl-^": "pane::AlternateFile",
+    //         "z right": "vim::ColumnRight",
+    //         "z left": "vim::ColumnLeft",
+    //         "z shift-right": "vim::HalfPageRight",
+    //         "z shift-right": "vim::HalfPageLeft",
+    //         "shift-w": ["vim::NextWordStart", { "ignore_punctuation": true }],
+    //         "shift-e": ["vim::NextWordEnd", { "ignore_punctuation": true }],
+    //         "shift-b": ["vim::PreviousWordStart", { "ignore_punctuation": true }],
+    //         "g shift-e": ["vim::PreviousWordEnd", { "ignore_punctuation": true }],
+    //           "w": "vim::NextWordStart",
+    //           "e": "vim::NextWordEnd",
+    //           // "vim::PreviousWordStart",
+    //           // "vim::PreviousWordEnd",
+    //         // "w": "vim::NextSubwordStart",
+    //         // "b": "vim::PreviousSubwordStart",
+    //         // "e": "vim::NextSubwordEnd",
+    //         // "g e": "vim::PreviousSubwordEnd",
+    //         // "pane::GoBack",
+    //         // "pane::GoForward",
+    //         "~": "vim::ChangeCase",
+  // Search mode (space t: search forward), (space f: search backward)
+    //         "g /": "pane::DeploySearch",
+    //         // "*": "vim::MoveToNext",
+    //         // "#": "vim::MoveToPrevious",
+    //         "%": ["vim::Matching", { "match_quotes": true }],
+    //         ";": "vim::RepeatFind",
+    //         ",": "vim::RepeatFindReversed",
+  // Goto mode
+    //           "g e": "vim::EndOfDocument",
+    //           "g h": "vim::StartOfLine",
+    //           "g l": "vim::EndOfLine",
+    //           "g s": "vim::FirstNonWhitespace",
+    //           "g t": "vim::WindowTop",
+    //           "g c": "vim::WindowMiddle",
+    //           "g b": "vim::WindowBottom",
+    //           "g r": "editor::FindAllReferences",
+    //           "g i": "editor::GoToImplementation",
+    //           "g a": "pane::AlternateFile",
+    //           "g n": "pane::ActivateNextItem",
+    //           "g p": "pane::ActivatePreviousItem",
+    //           "g w": "vim::HelixJumpToWord",
+    //           "g .": "vim::HelixGotoLastModification",
+    //           "shift-l": "pane::ActivateNextItem", // not a helix default
+    //           "shift-h": "pane::ActivatePreviousItem", // not a helix default
+    //           "g o": "editor::ToggleSelectedDiffHunks", // Zed specific
+    //           "g shift-o": "git::ToggleStaged", // Zed specific
+    //           "g shift-r": "git::Restore", // Zed specific
+    //           "g u": "git::StageAndNext", // Zed specific
+    //           "g shift-u": "git::UnstageAndNext", // Zed specific
+  // "ctrl-\": ["vim::PushLiteral", {}],
+  // Good Stuff
+    { "context": "vim_mode == waiting", "bindings": {
+      "tab": "vim::Tab",
+      "enter": "vim::Enter",
+      "ctrl-shift-c": "vim::ClearOperators",
+      "escape": "vim::ClearOperators",
+      "ctrl-k": "vim::PushDigraph",
+      "ctrl-\\": ["vim::PushLiteral", {}],
+    }},
+    //
+    //     // Bindings from Sublime Text
+    //     {
+    //       "context": "Editor",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-u": "editor::UndoSelection",
+    //         "ctrl-shift-u": "editor::RedoSelection",
+    //         "ctrl-shift-j": "editor::JoinLines",
+    //         "ctrl-alt-backspace": "editor::DeleteToPreviousSubwordStart",
+    //         "ctrl-alt-delete": "editor::DeleteToNextSubwordEnd",
+    //         "ctrl-alt-left": "editor::MoveToPreviousSubwordStart",
+    //         "ctrl-alt-right": "editor::MoveToNextSubwordEnd",
+    //         "ctrl-shift-alt-left": "editor::SelectToPreviousSubwordStart",
+    //         "ctrl-shift-alt-right": "editor::SelectToNextSubwordEnd",
+    //       },
+    //     },
+  // Vim Keybindings
+    //   [
+    //     {
+    //       "bindings": {
+    //
+    //         "shift-z shift-q": ["pane::CloseActiveItem", { "save_intent": "skip" }],
+    //         "shift-z shift-z": ["pane::CloseActiveItem", { "save_intent": "save_all" }],
+    //
+    //       },
+    //     {
+    //       "context": "(vim_mode == helix_normal || vim_mode == helix_select) && !menu",
+    //       "bindings": {
+    //
+    //         "alt-.": "vim::RepeatFind",
+    //         "alt-b": "editor::MoveToStartOfLargerSyntaxNode",
+    //         "alt-e": "editor::MoveToEndOfLargerSyntaxNode",
+    //         "shift-g": "vim::HelixGotoLine",
+    //
+    //         // Changes
+    //         "shift-r": "vim::HelixReplaceWithYanked",
+    //         "y": "vim::HelixYank",
+    //         "p": "vim::HelixPaste",
+    //         "shift-p": ["vim::HelixPaste", { "before": true }],
+    //
+    //         // Selection manipulation
+    //
+    //         // Search
+    //         "n": "vim::HelixSelectNext",
+    //         "shift-n": "vim::HelixSelectPrevious",
+    //
+    //         // Macros — Helix swaps Vim's q/Q: Q records, q replays
+    //         "q": "vim::ReplayLastRecording",
+    //         "shift-q": "vim::ToggleRecord",
+    //
+    //
+    //
+    //         // Space mode
+    //           "space b": "tab_switcher::OpenInActivePane",
+    //           "space f": "file_finder::Toggle",
+    //           "space k": "editor::Hover",
+    //           "space s": "outline::Toggle",
+    //           "space shift-s": "project_symbols::Toggle",
+    //           "space d": "editor::GoToDiagnostic",
+    //           "space r": "editor::Rename",
+    //           "space a": "editor::ToggleCodeActions",
+    //           "space h": "editor::SelectAllMatches",
+    //           "space c": ["editor::ToggleComments", { "advance_downwards": false, "comment_empty_lines": false }],
+    //           "space p": "editor::Paste",
+    //           "space y": "editor::Copy",
+    //           "space /": "pane::DeploySearch",
+    //
+    //         // View mode
+    //
+    //         // Debug mode (Helix space G)
+    //           "space shift-g l": "debugger::Start",
+    //           "space shift-g r": "debugger::Restart",
+    //           "space shift-g b": "editor::ToggleBreakpoint",
+    //           "space shift-g c": "debugger::Continue",
+    //           "space shift-g h": "debugger::Pause",
+    //           "space shift-g i": "debugger::StepInto",
+    //           "space shift-g o": "debugger::StepOut",
+    //           "space shift-g n": "debugger::StepOver",
+    //           "space shift-g t": "debugger::Stop",
+    //           "space shift-g ctrl-l": "editor::EditLogBreakpoint",
+    //
+    //         "g q": "vim::PushRewrap",
+    //       },
+    //     },
+    //     {
+    //       "context": "(vim_mode == insert || vim_mode == normal) && showing_signature_help && !showing_completions",
+    //       "bindings": {
+    //         "ctrl-p": "editor::SignatureHelpPrevious",
+    //         "ctrl-n": "editor::SignatureHelpNext",
+    //       },
+    //     },
+    //     {
+    //       "context": "vim_mode == replace",
+    //       "bindings": {
+    //         "ctrl-c": "vim::NormalBefore",
+    //         "ctrl-[": "vim::NormalBefore",
+    //         "escape": "vim::NormalBefore",
+    //         "ctrl-k": ["vim::PushDigraph", {}],
+    //         "ctrl-shift-v": "editor::Paste", // note: this is *very* similar to ctrl-v in vim, but ctrl-shift-v on linux is the typical shortcut for paste when ctrl-v is already in use.
+    //         "ctrl-q": ["vim::PushLiteral", {}],
+    //         "ctrl-shift-q": ["vim::PushLiteral", {}],
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && vim_mode == waiting && (vim_operator == ys || vim_operator == cs)",
+    //       "bindings": {
+    //         "escape": "vim::SwitchToNormalMode",
+    //       },
+    //     },
+    //     {
+    //       "context": "vim_mode == operator",
+    //       "bindings": {
+    //         "ctrl-c": "vim::ClearOperators",
+    //         "ctrl-[": "vim::ClearOperators",
+    //         "escape": "vim::ClearOperators",
+    //         "g c": "vim::Comment",
+    //       },
+    //     },
+    //
+    //     {
+    //       // Helix textobject keys that differ from vim's: `mim`/`mam` select the
+    //       // closest surrounding pair, and `t`/`c`/`x` follow Helix's meanings
+    //       // (type, comment, xml element) instead of vim's (tag, class, unbound).
+    //       "context": "(vim_operator == a || vim_operator == i || vim_operator == helix_next || vim_operator == helix_previous) && helix_mode",
+    //       "bindings": {
+    //         "m": "vim::AnyPair",
+    //         "t": "vim::Class",
+    //         "c": "vim::Comment",
+    //         "x": "vim::Tag",
+    //       },
+    //     },
+    //     {
+    //       "context": "vim_operator == helix_m",
+    //       "bindings": {
+    //         "m": ["vim::Matching", { "match_quotes": true }],
+    //         "s": "vim::PushHelixSurroundAdd",
+    //         "r": "vim::PushHelixSurroundReplace",
+    //         "d": "vim::PushHelixSurroundDelete",
+    //       },
+    //     },
+    //     {
+    //       "context": "vim_operator == c",
+    //       "bindings": {
+    //         "c": "vim::CurrentLine",
+    //         "x": "vim::Exchange",
+    //         "d": "editor::Rename", // zed specific
+    //         "s": ["vim::PushChangeSurrounds", {}],
+    //       },
+    //     },
+    //     {
+    //       "context": "vim_operator == d",
+    //       "bindings": {
+    //         "d": "vim::CurrentLine",
+    //         "s": "vim::PushDeleteSurrounds",
+    //         "v": "vim::PushForcedMotion", // "d v"
+    //         "o": "editor::ToggleSelectedDiffHunks", // "d o"
+    //         "shift-o": "git::ToggleStaged",
+    //         "p": "git::Restore", // "d p"
+    //         "u": "git::StageAndNext", // "d u"
+    //         "shift-u": "git::UnstageAndNext", // "d shift-u"
+    //       },
+    //     },
+    //     {       "context": "vim_operator == gu",       "bindings": {         "g u": "vim::CurrentLine",         "u": "vim::CurrentLine",       },     },
+    //     {       "context": "vim_operator == gU",       "bindings": {         "g shift-u": "vim::CurrentLine",         "shift-u": "vim::CurrentLine",       },     },
+    //     {       "context": "vim_operator == g~",       "bindings": {         "g ~": "vim::CurrentLine",         "~": "vim::CurrentLine",       },     },
+    //     {       "context": "vim_operator == g?",       "bindings": {         "g ?": "vim::CurrentLine",         "?": "vim::CurrentLine",       },     },
+    //     {       "context": "vim_operator == gq",       "bindings": {
+    //         "g q": "vim::CurrentLine",
+    //         "q": "vim::CurrentLine",
+    //         "g w": "vim::CurrentLine",
+    //         "w": "vim::CurrentLine",
+    //       },     },
+    //     {
+    //       "context": "vim_operator == y",
+    //       "bindings": {
+    //         "y": "vim::CurrentLine",
+    //         "v": "vim::PushForcedMotion",
+    //         "s": ["vim::PushAddSurrounds", {}],
+    //       },
+    //     },
+    //     {       "context": "vim_operator == ys",       "bindings": {         "s": "vim::CurrentLine",       },     },
+    //     {       "context": "vim_operator == eq",       "bindings": {         "=": "vim::CurrentLine",       },     },
+    //     {       "context": "vim_operator == sh",       "bindings": {         "!": "vim::CurrentLine",       },     },
+    //     {      "context": "vim_operator == gc",       "bindings": {         "c": "vim::CurrentLine",       },     },
+    // { "context": "vim_operator == gb", "bindings": { "c": "vim::CurrentLine", }, },
+    // { "context": "vim_operator == gR", "bindings": { "r": "vim::CurrentLine", "shift-r": "vim::CurrentLine", }, },
+    // { "context": "vim_operator == cx", "bindings": { "x": "vim::CurrentLine", "c": "vim::ClearExchange", }, },
+    //     {
+    //       "context": "vim_mode == literal",
+    //       "bindings": {
+    //         "ctrl-@": ["vim::Literal", ["ctrl-@", "\u0000"]],
+    //         "ctrl-a": ["vim::Literal", ["ctrl-a", "\u0001"]],
+    //         "ctrl-b": ["vim::Literal", ["ctrl-b", "\u0002"]],
+    //         "ctrl-c": ["vim::Literal", ["ctrl-c", "\u0003"]],
+    //         "ctrl-d": ["vim::Literal", ["ctrl-d", "\u0004"]],
+    //         "ctrl-e": ["vim::Literal", ["ctrl-e", "\u0005"]],
+    //         "ctrl-f": ["vim::Literal", ["ctrl-f", "\u0006"]],
+    //         "ctrl-g": ["vim::Literal", ["ctrl-g", "\u0007"]],
+    //         "ctrl-h": ["vim::Literal", ["ctrl-h", "\u0008"]],
+    //         "ctrl-i": ["vim::Literal", ["ctrl-i", "\u0009"]],
+    //         "ctrl-j": ["vim::Literal", ["ctrl-j", "\u000A"]],
+    //         "ctrl-k": ["vim::Literal", ["ctrl-k", "\u000B"]],
+    //         "ctrl-l": ["vim::Literal", ["ctrl-l", "\u000C"]],
+    //         "ctrl-m": ["vim::Literal", ["ctrl-m", "\u000D"]],
+    //         "ctrl-n": ["vim::Literal", ["ctrl-n", "\u000E"]],
+    //         "ctrl-o": ["vim::Literal", ["ctrl-o", "\u000F"]],
+    //         "ctrl-p": ["vim::Literal", ["ctrl-p", "\u0010"]],
+    //         "ctrl-q": ["vim::Literal", ["ctrl-q", "\u0011"]],
+    //         "ctrl-r": ["vim::Literal", ["ctrl-r", "\u0012"]],
+    //         "ctrl-s": ["vim::Literal", ["ctrl-s", "\u0013"]],
+    //         "ctrl-t": ["vim::Literal", ["ctrl-t", "\u0014"]],
+    //         "ctrl-u": ["vim::Literal", ["ctrl-u", "\u0015"]],
+    //         "ctrl-v": ["vim::Literal", ["ctrl-v", "\u0016"]],
+    //         "ctrl-w": ["vim::Literal", ["ctrl-w", "\u0017"]],
+    //         "ctrl-x": ["vim::Literal", ["ctrl-x", "\u0018"]],
+    //         "ctrl-y": ["vim::Literal", ["ctrl-y", "\u0019"]],
+    //         "ctrl-z": ["vim::Literal", ["ctrl-z", "\u001A"]],
+    //         "ctrl-[": ["vim::Literal", ["ctrl-[", "\u001B"]],
+    //         "ctrl-\\": ["vim::Literal", ["ctrl-\\", "\u001C"]],
+    //         "ctrl-]": ["vim::Literal", ["ctrl-]", "\u001D"]],
+    //         "ctrl-^": ["vim::Literal", ["ctrl-^", "\u001E"]],
+    //         "ctrl-_": ["vim::Literal", ["ctrl-_", "\u001F"]],
+    //         "escape": ["vim::Literal", ["escape", "\u001B"]],
+    //         "enter": ["vim::Literal", ["enter", "\u000D"]],
+    //         "tab": ["vim::Literal", ["tab", "\u0009"]],
+    //         // zed extensions:
+    //         "backspace": ["vim::Literal", ["backspace", "\u0008"]],
+    //         "delete": ["vim::Literal", ["delete", "\u007F"]],
+    //       },
+    //     },
+    //     {
+    //       "context": "BufferSearchBar && !in_replace",
+    //       "bindings": {
+    //         "enter": "vim::SearchSubmit",
+    //         "escape": "buffer_search::Dismiss",
+    //       },
+    //     },
+    //     {
+    //     {
+    //       "context": "!Editor && !Terminal",
+    //       "bindings": {
+    //         ":": "command_palette::Toggle",
+    //         "g /": "pane::DeploySearch",
+    //         "] b": "pane::ActivateNextItem",
+    //         "[ b": "pane::ActivatePreviousItem",
+    //         "] shift-b": "pane::ActivateLastItem",
+    //         "[ shift-b": ["pane::ActivateItem", 0],
+    //         "space f": "file_finder::Toggle",
+    //         "space /": "pane::DeploySearch",
+    //         "space shift-s": "project_symbols::Toggle",
+    //         "space w h": "workspace::ActivatePaneLeft",
+    //         "space w j": "workspace::ActivatePaneDown",
+    //         "space w k": "workspace::ActivatePaneUp",
+    //         "space w l": "workspace::ActivatePaneRight",
+    //         "space w q": "pane::CloseActiveItem",
+    //       },
+    //     },
+    //     {
+    //       // netrw compatibility
+    //       "context": "ProjectPanel && not_editing",
+    //       "bindings": {
+    //         ":": "command_palette::Toggle",
+    //         "%": "project_panel::NewFile",
+    //         "/": "project_panel::NewSearchInDirectory",
+    //         "d": "project_panel::NewDirectory",
+    //         "enter": "project_panel::OpenPermanent",
+    //         "escape": "vim::ToggleProjectPanelFocus",
+    //         "h": "project_panel::CollapseSelectedEntry",
+    //         "j": "vim::MenuSelectNext",
+    //         "k": "vim::MenuSelectPrevious",
+    //         "down": "vim::MenuSelectNext",
+    //         "up": "vim::MenuSelectPrevious",
+    //         "l": "project_panel::ExpandSelectedEntry",
+    //         "shift-d": "project_panel::Delete",
+    //         "shift-r": "project_panel::Rename",
+    //         "t": "project_panel::OpenPermanent",
+    //         "v": "project_panel::OpenSplitVertical",
+    //         "o": "project_panel::OpenSplitHorizontal",
+    //         "p": "project_panel::Open",
+    //         "x": "project_panel::RevealInFileManager",
+    //         "s": "workspace::OpenWithSystem",
+    //         "z d": "project_panel::CompareMarkedFiles",
+    //         "] c": "project_panel::SelectNextGitEntry",
+    //         "[ c": "project_panel::SelectPrevGitEntry",
+    //         "] d": "project_panel::SelectNextDiagnostic",
+    //         "[ d": "project_panel::SelectPrevDiagnostic",
+    //         "}": "project_panel::SelectNextDirectory",
+    //         "{": "project_panel::SelectPrevDirectory",
+    //         "shift-g": "menu::SelectLast",
+    //         "g g": "menu::SelectFirst",
+    //         "-": "project_panel::SelectParent",
+    //         "ctrl-u": "project_panel::ScrollUp",
+    //         "ctrl-d": "project_panel::ScrollDown",
+    //         "z t": "project_panel::ScrollCursorTop",
+    //         "z z": "project_panel::ScrollCursorCenter",
+    //         "z c": "project_panel::ScrollCursorCenter",
+    //         "z b": "project_panel::ScrollCursorBottom",
+    //         "0": ["vim::Number", 0],
+    //         "1": ["vim::Number", 1],
+    //         "2": ["vim::Number", 2],
+    //         "3": ["vim::Number", 3],
+    //         "4": ["vim::Number", 4],
+    //         "5": ["vim::Number", 5],
+    //         "6": ["vim::Number", 6],
+    //         "7": ["vim::Number", 7],
+    //         "8": ["vim::Number", 8],
+    //         "9": ["vim::Number", 9],
+    //       },
+    //     },
+    //     {
+    //       "context": "OutlinePanel && not_editing",
+    //       "bindings": {
+    //         "h": "outline_panel::CollapseSelectedEntry",
+    //         "j": "vim::MenuSelectNext",
+    //         "k": "vim::MenuSelectPrevious",
+    //         "down": "vim::MenuSelectNext",
+    //         "up": "vim::MenuSelectPrevious",
+    //         "l": "outline_panel::ExpandSelectedEntry",
+    //         "shift-g": "menu::SelectLast",
+    //         "g g": "menu::SelectFirst",
+    //         "-": "outline_panel::SelectParent",
+    //         "enter": "editor::ToggleFocus",
+    //         "/": "menu::Cancel",
+    //         "ctrl-u": "outline_panel::ScrollUp",
+    //         "ctrl-d": "outline_panel::ScrollDown",
+    //         "z t": "outline_panel::ScrollCursorTop",
+    //         "z z": "outline_panel::ScrollCursorCenter",
+    //         "z c": "outline_panel::ScrollCursorCenter",
+    //         "z b": "outline_panel::ScrollCursorBottom",
+    //         "0": ["vim::Number", 0],
+    //         "1": ["vim::Number", 1],
+    //         "2": ["vim::Number", 2],
+    //         "3": ["vim::Number", 3],
+    //         "4": ["vim::Number", 4],
+    //         "5": ["vim::Number", 5],
+    //         "6": ["vim::Number", 6],
+    //         "7": ["vim::Number", 7],
+    //         "8": ["vim::Number", 8],
+    //         "9": ["vim::Number", 9],
+    //       },
+    //     },
+    //     {
+    //       "context": "OutlinePanel && editing",
+    //       "bindings": {
+    //         "enter": "menu::Cancel",
+    //       },
+    //     },
+    //     {
+    //       "context": "GitGraph",
+    //       "bindings": {
+    //         "tab": "git_graph::FocusNextTabStop",
+    //         "shift-tab": "git_graph::FocusPreviousTabStop",
+    //       },
+    //     },
+    //     {
+    //       "context": "GitGraphSearchBar > Editor",
+    //       "bindings": {
+    //         "tab": "git_graph::FocusNextTabStop",
+    //         "shift-tab": "git_graph::FocusPreviousTabStop",
+    //       },
+    //     },
+    //     {
+    //       "context": "GitGraph && !GitGraphSearchBar",
+    //       "bindings": {
+    //         "j": "vim::MenuSelectNext",
+    //         "k": "vim::MenuSelectPrevious",
+    //         "ctrl-d": "git_graph::ScrollDown",
+    //         "ctrl-u": "git_graph::ScrollUp",
+    //         "shift-g": "menu::SelectLast",
+    //         "g g": "menu::SelectFirst",
+    //       },
+    //     },
+    //     {
+    //       "context": "GitPanel && (ChangesList || HistoryList) && !GitBranchSelector && !GitRepositorySelector",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "j": "menu::SelectNext",
+    //         "k": "menu::SelectPrevious",
+    //         "g f": "menu::Confirm",
+    //       },
+    //     },
+    //     {
+    //       "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "h": "git_panel::CollapseSelectedEntry",
+    //         "l": "git_panel::ExpandSelectedEntry",
+    //         "g g": "menu::SelectFirst",
+    //         "shift-g": "menu::SelectLast",
+    //         "i": "git_panel::FocusEditor",
+    //         "x": "git::ToggleStaged",
+    //         "shift-x": "git::StageAll",
+    //         "g x": "git::StageRange",
+    //         "shift-u": "git::UnstageAll",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && mode == auto_height && VimControl",
+    //       "bindings": {
+    //         // TODO: Implement search
+    //         "/": null,
+    //         "?": null,
+    //         "#": null,
+    //         "*": null,
+    //         "n": null,
+    //         "shift-n": null,
+    //       },
+    //     },
+    //     {
+    //       "context": "Picker > Editor",
+    //       "bindings": {
+    //         "ctrl-h": "editor::Backspace",
+    //         "ctrl-u": "editor::DeleteToBeginningOfLine",
+    //         "ctrl-w": "editor::DeleteToPreviousWordStart",
+    //         "ctrl-p": "menu::SelectPrevious",
+    //         "ctrl-n": "menu::SelectNext",
+    //       },
+    //     },
+    //     {
+    //       "context": "GitCommit > Editor && VimControl && vim_mode == normal",
+    //       "bindings": {
+    //         "ctrl-c": "menu::Cancel",
+    //         "escape": "menu::Cancel",
+    //       },
+    //     },
+    //     {
+    //       "context": "CommitEditor > Editor && VimControl && !menu",
+    //       "bindings": {
+    //         "tab": "git_panel::FocusChanges",
+    //         "shift-tab": "git_panel::FocusChanges",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && edit_prediction && edit_prediction_mode == eager && !showing_completions",
+    //       "bindings": {
+    //         // This is identical to the binding in the base keymap, but the vim bindings above to
+    //         // "vim::Tab" shadow it, so it needs to be bound again.
+    //         "tab": "editor::AcceptEditPrediction",
+    //       },
+    //     },
+    //     {
+    //       "context": "MessageEditor > Editor && VimControl",
+    //       "bindings": {
+    //         "enter": "agent::Chat",
+    //       },
+    //     },
+    //
+    //     {
+    //       "context": "SettingsWindow > NavigationMenu && !search",
+    //       "bindings": {
+    //         "right": "settings_editor::ExpandNavEntry",
+    //         "left": "settings_editor::CollapseNavEntry",
+    //         "up": "settings_editor::FocusPreviousNavEntry",
+    //         "down": "settings_editor::FocusNextNavEntry",
+    //         "g g": "settings_editor::FocusFirstNavEntry",
+    //         "g e": "settings_editor::FocusLastNavEntry",
+    //       },
+    //     },
+    //     {
+    //       "context": "FileHistoryView",
+    //       "bindings": {
+    //         "j": "menu::SelectNext",
+    //         "k": "menu::SelectPrevious",
+    //         "g g": "menu::SelectFirst",
+    //         "shift-g": "menu::SelectLast",
+    //       },
+    //     },
+    //     {
+    //       "context": "NotebookEditor > Editor && VimControl && vim_mode == normal",
+    //       "bindings": {
+    //         "j": "notebook::NotebookMoveDown",
+    //         "k": "notebook::NotebookMoveUp",
+    //         "escape": "notebook::EnterCommandMode",
+    //       },
+    //     },
+    //     {
+    //       "context": "NotebookEditor && notebook_mode == command",
+    //       "bindings": {
+    //         "j": "menu::SelectNext",
+    //         "k": "menu::SelectPrevious",
+    //         "g g": "menu::SelectFirst",
+    //         "shift-g": "menu::SelectLast",
+    //         "i": "notebook::EnterEditMode",
+    //         "a": "notebook::EnterEditMode",
+    //         "enter": "notebook::EnterEditMode",
+    //         "shift-enter": "notebook::RunAndAdvance",
+    //         "ctrl-enter": "notebook::Run",
+    //       },
+    //     },
+    //     {
+    //       "context": "ThreadsSidebar && !Editor",
+    //       "bindings": {
+    //         "j": "menu::SelectNext",
+    //         "k": "menu::SelectPrevious",
+    //         "h": "menu::SelectParent",
+    //         "l": "menu::SelectChild",
+    //         "g g": "menu::SelectFirst",
+    //         "shift-g": "menu::SelectLast",
+    //         "/": "agents_sidebar::FocusSidebarFilter",
+    //         "d d": "agent::RemoveSelectedThread",
+    //         "o": "agents_sidebar::NewThreadInGroup",
+    //         "shift-o": "agents_sidebar::NewThreadInGroup",
+    //         "] p": "multi_workspace::NextProject",
+    //         "[ p": "multi_workspace::PreviousProject",
+    //         "z a": "editor::ToggleFold",
+    //         "z c": "menu::SelectParent",
+    //         "z o": "menu::SelectChild",
+    //         "z shift-m": "editor::FoldAll",
+    //         "z shift-r": "editor::UnfoldAll",
+    //       },
+    //     },
+    //     {
+    //       "context": "ThreadsSidebar > Editor && VimControl && vim_mode == normal",
+    //       "bindings": {
+    //         "j": "editor::MoveDown",
+    //         "k": "editor::MoveUp",
+    //         "/": "vim::SwitchToInsertMode",
+    //         "escape": "menu::Cancel",
+    //         "enter": "editor::Newline",
+    //       },
+    //     },
+    //     {
+    //       "context": "SkillCreator",
+    //       "bindings": {
+    //         "tab": "skill_creator::FocusNextField",
+    //         "shift-tab": "skill_creator::FocusPreviousField",
+    //       },
+    //     },
+    //     {
+    //       "context": "SkillCreator > Editor",
+    //       "bindings": {
+    //         "tab": "skill_creator::FocusNextField",
+    //         "shift-tab": "skill_creator::FocusPreviousField",
+    //       },
+    //     },
+    //   ]
+  // Zed Keybindings
+    //   [
+    //     // Standard Windows bindings
+    //     {
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "home": "menu::SelectFirst",
+    //         "shift-pageup": "menu::SelectFirst",
+    //         "pageup": "menu::SelectFirst",
+    //         "end": "menu::SelectLast",
+    //         "shift-pagedown": "menu::SelectLast",
+    //         "pagedown": "menu::SelectLast",
+    //         "ctrl-n": "menu::SelectNext",
+    //         "tab": "menu::SelectNext",
+    //         "down": "menu::SelectNext",
+    //         "ctrl-p": "menu::SelectPrevious",
+    //         "shift-tab": "menu::SelectPrevious",
+    //         "up": "menu::SelectPrevious",
+    //         "enter": "menu::Confirm",
+    //         "ctrl-enter": "menu::SecondaryConfirm",
+    //         "ctrl-c": "menu::Cancel",
+    //         "escape": "menu::Cancel",
+    //         "shift-alt-enter": "menu::Restart",
+    //         "alt-enter": ["picker::ConfirmInput", { "secondary": false }],
+    //         "ctrl-alt-enter": ["picker::ConfirmInput", { "secondary": true }],
+    //         "ctrl-shift-w": "workspace::CloseWindow",
+    //         "shift-escape": "workspace::ToggleZoom",
+    //         "ctrl-o": "workspace::OpenFiles",
+    //         "ctrl-k ctrl-o": "workspace::Open",
+    //         "ctrl-=": ["zed::IncreaseBufferFontSize", { "persist": false }],
+    //         "ctrl-shift-=": ["zed::IncreaseBufferFontSize", { "persist": false }],
+    //         "ctrl--": ["zed::DecreaseBufferFontSize", { "persist": false }],
+    //         "ctrl-0": ["zed::ResetBufferFontSize", { "persist": false }],
+    //         "ctrl-alt-,": "zed::OpenSettingsFile",
+    //         "ctrl-q": "zed::Quit",
+    //         "ctrl-shift-i": "edit_prediction::ToggleMenu",
+    //         "shift-alt-l": "lsp_tool::ToggleMenu",
+    //         "ctrl-shift-alt-c": "editor::DisplayCursorNames",
+    //         "ctrl-shift-alt-s": "workspace::ToggleWorktreeSecurity",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "shift-backspace": "editor::Backspace",
+    //         "backspace": "editor::Backspace",
+    //         "delete": "editor::Delete",
+    //         "tab": "editor::Tab",
+    //         "shift-tab": "editor::Backtab",
+    //         "ctrl-backspace": ["editor::DeleteToPreviousWordStart", { "ignore_newlines": false, "ignore_brackets": false }],
+    //         "ctrl-delete": ["editor::DeleteToNextWordEnd", { "ignore_newlines": false, "ignore_brackets": false }],
+    //
+    //         "shift-delete": "editor::Cut",
+    //
+    //         "pageup": "editor::MovePageUp",
+    //         "alt-pageup": "editor::PageUp",
+    //         "shift-pageup": "editor::SelectPageUp",
+    //         "home": ["editor::MoveToBeginningOfLine", { "stop_at_soft_wraps": true, "stop_at_indent": true }],
+    //         "down": "editor::MoveDown",
+    //         "pagedown": "editor::MovePageDown",
+    //         "alt-pagedown": "editor::PageDown",
+    //         "shift-pagedown": "editor::SelectPageDown",
+    //         "end": ["editor::MoveToEndOfLine", { "stop_at_soft_wraps": true }],
+    //
+    //         "ctrl-home": "editor::MoveToBeginning",
+    //         "ctrl-end": "editor::MoveToEnd",
+    //
+    //         "ctrl-shift-left": "editor::SelectToPreviousWordStart",
+    //         "ctrl-shift-right": "editor::SelectToNextWordEnd",
+    //         "ctrl-shift-home": "editor::SelectToBeginning",
+    //         "ctrl-shift-end": "editor::SelectToEnd",
+    //
+    //
+    //         "shift-alt-f": "editor::Format",
+    //         "shift-alt-o": "editor::OrganizeImports",
+    //         "ctrl-'": "editor::ToggleSelectedDiffHunks",
+    //         "ctrl-\"": "editor::ExpandAllDiffHunks",
+    //         "ctrl-i": "editor::ShowSignatureHelp",
+    //         "alt-g r": "git::ReviewDiff",
+    //         "alt-g m": "git::OpenModifiedFiles",
+    //         "menu": "editor::OpenContextMenu",
+    //         "ctrl-alt-e": "editor::ToggleEditPrediction",
+    //
+    //
+    //         "shift-f10": "editor::OpenContextMenu",
+    //         "f9": "editor::ToggleBreakpoint",
+    //         "shift-f9": "editor::EditLogBreakpoint",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && mode == full",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "shift-enter": "editor::Newline",
+    //         "enter": "editor::Newline",
+    //         "ctrl-enter": "editor::NewlineBelow",
+    //         "ctrl-shift-enter": "editor::NewlineAbove",
+    //
+    //         "ctrl-k ctrl-z": "editor::ToggleSoftWrap",
+    //         "ctrl-k z": "editor::ToggleSoftWrap",
+    //
+    //         "ctrl-f": "buffer_search::Deploy",
+    //         "ctrl-h": "buffer_search::DeployReplace",
+    //
+    //         "shift-alt-e": "editor::SelectEnclosingSymbol",
+    //
+    //         "ctrl-shift-backspace": "editor::GoToPreviousChange",
+    //         "ctrl-shift-alt-backspace": "editor::GoToNextChange",
+    //
+    //         "alt-enter": "editor::OpenSelectionsInMultibuffer",
+    //         "ctrl-alt-f": "text_finder::Toggle",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && mode == full && edit_prediction",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "alt-]": "editor::NextEditPrediction",
+    //         "alt-[": "editor::PreviousEditPrediction",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && !edit_prediction",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "alt-\\": "editor::ShowEditPrediction",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && mode == auto_height",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-enter": "editor::Newline",
+    //         "shift-enter": "editor::Newline",
+    //         "ctrl-shift-enter": "editor::NewlineBelow",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && !agent_diff",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-k ctrl-r": "git::Restore",
+    //         "alt-y": "git::StageAndNext",
+    //         "shift-alt-y": "git::UnstageAndNext",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && editor_agent_diff",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "alt-y": "agent::Keep",
+    //         "ctrl-alt-y": "agent::Keep",
+    //         "ctrl-alt-z": "agent::Reject",
+    //         "shift-alt-y": "agent::KeepAll",
+    //         "shift-alt-z": "agent::RejectAll",
+    //         "ctrl-shift-r": "agent::OpenAgentDiff",
+    //       },
+    //     },
+    //     {
+    //       "context": "Elicitation || (Elicitation > Editor)",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "enter": "menu::Confirm",
+    //         "tab": "menu::SelectNext",
+    //         "shift-tab": "menu::SelectPrevious",
+    //       },
+    //     },
+    //     {
+    //       "context": "ThreadHistory",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "backspace": "agent::RemoveSelectedThread",
+    //       },
+    //     },
+    //     {
+    //       "context": "ThreadsArchiveView",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "shift-backspace": "agent::ArchiveSelectedThread",
+    //       },
+    //     },
+    //     {
+    //       "context": "Pane",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "alt-1": ["pane::ActivateItem", 0],
+    //         "alt-2": ["pane::ActivateItem", 1],
+    //         "alt-3": ["pane::ActivateItem", 2],
+    //         "alt-4": ["pane::ActivateItem", 3],
+    //         "alt-5": ["pane::ActivateItem", 4],
+    //         "alt-6": ["pane::ActivateItem", 5],
+    //         "alt-7": ["pane::ActivateItem", 6],
+    //         "alt-8": ["pane::ActivateItem", 7],
+    //         "alt-9": ["pane::ActivateItem", 8],
+    //         "alt-0": "pane::ActivateLastItem",
+    //         "ctrl-pageup": "pane::ActivatePreviousItem",
+    //         "ctrl-pagedown": "pane::ActivateNextItem",
+    //         "ctrl-shift-pageup": "pane::SwapItemLeft",
+    //         "ctrl-shift-pagedown": "pane::SwapItemRight",
+    //         "ctrl-f4": ["pane::CloseActiveItem", { "close_pinned": false }],
+    //         "ctrl-shift-alt-t": ["pane::CloseOtherItems", { "close_pinned": false }],
+    //         "ctrl-shift-alt-w": "workspace::CloseInactiveTabsAndPanes",
+    //         "ctrl-k e": ["pane::CloseItemsToTheLeft", { "close_pinned": false }],
+    //         "ctrl-k t": ["pane::CloseItemsToTheRight", { "close_pinned": false }],
+    //         "ctrl-k u": ["pane::CloseCleanItems", { "close_pinned": false }],
+    //         "ctrl-k w": ["pane::CloseAllItems", { "close_pinned": false }],
+    //         "ctrl-k ctrl-w": "workspace::CloseAllItemsAndPanes",
+    //         "back": "pane::GoBack",
+    //         "alt--": "pane::GoBack",
+    //         "alt-left": "pane::GoBack",
+    //         "forward": "pane::GoForward",
+    //         "alt-=": "pane::GoForward",
+    //         "alt-right": "pane::GoForward",
+    //         "f3": "search::SelectNextMatch",
+    //         "shift-f3": "search::SelectPreviousMatch",
+    //         "ctrl-shift-f": "project_search::ToggleFocus",
+    //         "shift-alt-h": "search::ToggleReplace",
+    //         "alt-l": "search::ToggleSelection",
+    //         "alt-enter": "search::SelectAllMatches",
+    //         "alt-c": "search::ToggleCaseSensitive",
+    //         "alt-w": "search::ToggleWholeWord",
+    //         "alt-f": "project_search::ToggleFilters",
+    //         "ctrl-shift-enter": "project_search::ToggleAllSearchResults",
+    //         "alt-r": "search::ToggleRegex",
+    //         // "ctrl-shift-alt-x": "search::ToggleRegex",
+    //         "ctrl-k shift-enter": "pane::TogglePinTab",
+    //       },
+    //     },
+    //     // Bindings from VS Code
+    //     {
+    //       "context": "Editor",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //
+    //         "ctrl-shift-l": "editor::SelectAllMatches", // Select all occurrences of current selection
+    //         "ctrl-f2": "editor::SelectAllMatches", // Select all occurrences of current word
+    //         "ctrl-d": ["editor::SelectNext", { "replace_newest": false }], // editor.action.addSelectionToNextFindMatch  / find_under_expand
+    //         "ctrl-f3": ["editor::SelectNext", { "replace_newest": false }], // editor.action.addSelectionToNextFindMatch  / find_under_expand
+    //         "ctrl-k ctrl-d": ["editor::SelectNext", { "replace_newest": true }], // editor.action.moveSelectionToNextFindMatch  / find_under_expand_skip
+    //         "ctrl-shift-f3": ["editor::SelectPrevious", { "replace_newest": false }], // editor.action.addSelectionToNextFindMatch  / find_under_expand
+    //
+    //         "ctrl-k ctrl-f": "editor::FormatSelections",
+    //         "ctrl-k ctrl-h": "call_hierarchy::ShowIncomingCalls",
+    //         // Folding
+    //           // "ctrl-shift-[": "editor::Fold",
+    //           // "ctrl-shift-]": "editor::UnfoldLines",
+    //           // "ctrl-k ctrl-l": "editor::ToggleFold",
+    //           // "ctrl-k ctrl-[": "editor::FoldRecursive",
+    //           // "ctrl-k ctrl-]": "editor::UnfoldRecursive",
+    //           // "ctrl-k ctrl-1": "editor::FoldAtLevel_1",
+    //           // "ctrl-k ctrl-2": "editor::FoldAtLevel_2",
+    //           // "ctrl-k ctrl-3": "editor::FoldAtLevel_3",
+    //           // "ctrl-k ctrl-4": "editor::FoldAtLevel_4",
+    //           // "ctrl-k ctrl-5": "editor::FoldAtLevel_5",
+    //           // "ctrl-k ctrl-6": "editor::FoldAtLevel_6",
+    //           // "ctrl-k ctrl-7": "editor::FoldAtLevel_7",
+    //           // "ctrl-k ctrl-8": "editor::FoldAtLevel_8",
+    //           // "ctrl-k ctrl-9": "editor::FoldAtLevel_9",
+    //           // "ctrl-k ctrl-0": "editor::FoldAll",
+    //           // "ctrl-k ctrl-j": "editor::UnfoldAll",
+    //         "ctrl-space": "editor::ShowCompletions",
+    //         "ctrl-shift-space": "editor::ShowWordCompletions",
+    //         "ctrl-.": "editor::ToggleCodeActions",
+    //         "ctrl-k r": "editor::RevealInFileManager",
+    //         "ctrl-k p": "editor::CopyPath",
+    //         "ctrl-\\": "pane::SplitRight",
+    //         "alt-.": "editor::GoToHunk",
+    //         "alt-,": "editor::GoToPreviousHunk",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && extension == md",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-k v": "markdown::OpenPreviewToTheSide",
+    //         "ctrl-shift-v": "markdown::OpenPreview",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && extension == svg",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-k v": "svg::OpenPreviewToTheSide",
+    //         "ctrl-shift-v": "svg::OpenPreview",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && (extension == csv || extension == tsv || extension == ssv || extension == psv || extension == jsonl || extension == ndjson)",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-k v": "tabular_data::OpenPreviewToTheSide",
+    //         "ctrl-shift-v": "tabular_data::OpenPreview",
+    //       },
+    //     },
+    //     {
+    //       "context": "Editor && mode == full",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-shift-o": "outline::Toggle",
+    //         "ctrl-g": "go_to_line::Toggle",
+    //       },
+    //     },
+    //     {
+    //       "context": "Workspace",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "alt-/": "which_key::ShowPendingBindings",
+    //         // Move focus between the major regions of the window (editor, open
+    //         // panels, status bar). Accessibility navigation; mirrors VS Code's
+    //         // "Focus Next/Previous Part". `ctrl-f6` mirrors `f6` so region navigation
+    //         // stays available even while a debug session rebinds plain `f6` to Pause.
+    //         "f6": "workspace::FocusNextPart",
+    //         "shift-f6": "workspace::FocusPreviousPart",
+    //         "ctrl-f6": "workspace::FocusNextPart",
+    //         // Change the default action on `menu::Confirm` by setting the parameter
+    //         // "ctrl-alt-o": ["projects::OpenRecent", { "create_new_window": true }],
+    //         "ctrl-r": "projects::OpenRecent",
+    //         // Change to open path modal for existing remote connection by setting the parameter
+    //         // "ctrl-shift-alt-o": ["projects::OpenRemote", { "from_existing_connection": true }],
+    //         "ctrl-shift-alt-o": ["projects::OpenRemote", { "from_existing_connection": false }],
+    //         "shift-alt-b": "branches::OpenRecent",
+    //         "shift-alt-w": "git::Worktree",
+    //         "shift-alt-enter": "toast::RunAction",
+    //         "ctrl-shift-`": "workspace::NewTerminal",
+    //         "ctrl-s": "workspace::Save",
+    //         "ctrl-k ctrl-shift-s": "workspace::SaveWithoutFormat",
+    //         "ctrl-shift-s": "workspace::SaveAs",
+    //         "ctrl-n": "workspace::NewFile",
+    //         "ctrl-shift-n": "workspace::NewWindow",
+    //         "f10": ["app_menu::OpenApplicationMenu", "Zed"],
+    //
+    //         "ctrl-alt-b": "workspace::ToggleRightDock",
+    //         "ctrl-b": "workspace::ToggleLeftDock",
+    //         "ctrl-j": "workspace::ToggleBottomDock",
+    //         "ctrl-alt-j": "multi_workspace::ToggleWorkspaceSidebar",
+    //         "ctrl-alt-;": "multi_workspace::FocusWorkspaceSidebar",
+    //         "ctrl-shift-y": "workspace::ToggleAllDocks",
+    //         "alt-r": "workspace::ResetActiveDockSize",
+    //         // For 0px parameter, uses UI font size value.
+    //         "shift-alt--": ["workspace::DecreaseActiveDockSize", { "px": 0 }],
+    //         "shift-alt-=": ["workspace::IncreaseActiveDockSize", { "px": 0 }],
+    //         "shift-alt-0": "workspace::ResetOpenDocksSize",
+    //         "ctrl-shift-f": "pane::DeploySearch",
+    //         "ctrl-shift-h": ["pane::DeploySearch", { "replace_enabled": true }],
+    //         "ctrl-shift-t": "pane::ReopenClosedItem",
+    //         "ctrl-k ctrl-p": "workspace::ReopenLastPicker",
+    //         "ctrl-k ctrl-s": "zed::OpenKeymap",
+    //         "ctrl-k ctrl-t": "theme_selector::Toggle",
+    //         "ctrl-k ctrl-shift-t": "theme::ToggleMode",
+    //         "ctrl-alt-super-p": "settings_profile_selector::Toggle",
+    //         "ctrl-t": "project_symbols::Toggle",
+    //         "ctrl-p": "file_finder::Toggle",
+    //         "ctrl-shift-tab": ["tab_switcher::Toggle", { "select_last": true }],
+    //         "ctrl-tab": "tab_switcher::Toggle",
+    //         "ctrl-e": "file_finder::Toggle",
+    //         "ctrl-shift-p": "command_palette::Toggle",
+    //         "ctrl-shift-m": "diagnostics::Deploy",
+    //         "ctrl-shift-e": "project_panel::ToggleFocus",
+    //         "ctrl-shift-b": "outline_panel::ToggleFocus",
+    //         "ctrl-shift-g": "git_panel::ToggleFocus",
+    //         "ctrl-shift-d": "debug_panel::ToggleFocus",
+    //         "ctrl-shift-/": "agent::ToggleFocus",
+    //         "ctrl-k s": "workspace::SaveAll",
+    //         "ctrl-k n": "encoding_selector::Toggle",
+    //         "ctrl-k m": "language_selector::Toggle",
+    //         "ctrl-m ctrl-m": "toolchain::AddToolchain",
+    //         // All task parameters are captured and unchanged between reruns by default.
+    //         // Use the `"reevaluate_context"` parameter to control this.
+    //         "ctrl-shift-r": ["task::Rerun", { "reevaluate_context": false }],
+    //         "alt-t": "task::Rerun",
+    //         "shift-alt-t": "task::Spawn",
+    //         "shift-alt-r": ["task::Spawn", { "reveal_target": "center" }],
+    //         // also possible to spawn tasks by name:
+    //         // "foo-bar": ["task::Spawn", { "task_name": "MyTask", "reveal_target": "dock" }]
+    //         // or by tag:
+    //         // "foo-bar": ["task::Spawn", { "task_tag": "MyTag" }],
+    //       },
+    //     },
+    //     // Custom bindings
+    //     {
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-shift-alt-f": "workspace::FollowNextCollaborator",
+    //         // Only available in debug builds: opens an element inspector for development.
+    //         "shift-alt-i": "dev::ToggleInspector",
+    //         // Cycles the frame-time debug overlay between hidden, frame-time-only, and detailed modes.
+    //         "ctrl-alt-shift-p": "dev::ToggleFpsOverlay",
+    //         // Clears the frame-time overlay's statistics, except the total frame count.
+    //         "ctrl-alt-shift-d": "dev::ResetFrameOverlayStats",
+    //       },
+    //     },
+    //     {
+    //       "context": "!Terminal",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-shift-c": "collab_panel::ToggleFocus",
+    //       },
+    //     },
+    //
+    //     {
+    //       "context": "CallHierarchyPicker > Picker > Editor",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-k ctrl-h": "call_hierarchy::ToggleDirection",
+    //         "ctrl-k right": "menu::SelectChild",
+    //         "ctrl-k left": "menu::SelectParent",
+    //       },
+    //     },
+    //     {
+    //       "context": "Picker > Editor",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "escape": "menu::Cancel",
+    //         "up": "menu::SelectPrevious",
+    //         "down": "menu::SelectNext",
+    //         "tab": "picker::ConfirmCompletion",
+    //         "alt-enter": ["picker::ConfirmInput", { "secondary": false }],
+    //         // Picker bindings (TogglePreview, SetPreviewRight/Below/Hidden,
+    //         // ToggleActionsMenu) live in keymaps/specific-overrides.json, which is
+    //         // loaded after the base keymap so they win over conflicting base-keymap
+    //         // Editor bindings.
+    //       },
+    //     },
+    //     {
+    //       "context": "LspCommandSelector > Picker > Editor",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "tab": "lsp_command_selector::ToggleArgumentsFocus",
+    //       },
+    //     },
+    //     {
+    //       "context": "ChannelModal > Picker > Editor",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "tab": "channel_modal::ToggleMode",
+    //       },
+    //     },
+    //     {
+    //       "context": "ToolchainSelector",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-shift-a": "toolchain::AddToolchain",
+    //       },
+    //     },
+    //     {
+    //       "context": "FileFinder || (FileFinder > Picker > Editor)",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-p": "file_finder::Toggle",
+    //         "ctrl-shift-i": "search::ToggleIncludeIgnored",
+    //       },
+    //     },
+    //     {
+    //       "context": "CommandPalette || (CommandPalette > Picker > Editor)",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "shift-backspace": "command_palette::RemoveSelected",
+    //       },
+    //     },
+    //     {
+    //       "context": "RecentProjects || (RecentProjects > Picker > Editor)",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-k": "recent_projects::ToggleActionsMenu",
+    //         "ctrl-k ctrl-o": "workspace::Open",
+    //         "ctrl-shift-a": "workspace::AddFolderToProject",
+    //         "shift-backspace": "recent_projects::RemoveSelected",
+    //         "ctrl-shift-enter": "recent_projects::AddToWorkspace",
+    //       },
+    //     },
+    //     {
+    //       "context": "TabSwitcher",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-shift-tab": "menu::SelectPrevious",
+    //         "ctrl-up": "menu::SelectPrevious",
+    //         "ctrl-down": "menu::SelectNext",
+    //         "ctrl-backspace": "tab_switcher::CloseSelectedItem",
+    //       },
+    //     },
+    //     {
+    //       "context": "StashList || (StashList > Picker > Editor)",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-shift-backspace": "stash_picker::DropStashItem",
+    //         "ctrl-shift-v": "stash_picker::ShowStashItem",
+    //       },
+    //     },
+    //     {
+    //       "context": "Terminal",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-alt-space": "terminal::ShowCharacterPalette",
+    //         "ctrl-insert": "terminal::Copy",
+    //         "ctrl-shift-c": "terminal::Copy",
+    //         "shift-insert": "terminal::Paste",
+    //         "ctrl-v": "terminal::Paste",
+    //         "ctrl-shift-v": "terminal::Paste",
+    //         "ctrl-alt-v": "terminal::PasteText",
+    //         "ctrl-i": "assistant::InlineAssist",
+    //         "alt-b": ["terminal::SendText", "\u001bb"],
+    //         "alt-f": ["terminal::SendText", "\u001bf"],
+    //         "alt-.": ["terminal::SendText", "\u001b."],
+    //         "ctrl-delete": ["terminal::SendText", "\u001bd"],
+    //         "ctrl-n": "workspace::NewTerminal",
+    //         // Overrides for conflicting keybindings
+    //         "alt-f4": "workspace::CloseWindow",
+    //         "ctrl-b": ["terminal::SendKeystroke", "ctrl-b"],
+    //         "ctrl-c": ["terminal::SendKeystroke", "ctrl-c"],
+    //         "ctrl-e": ["terminal::SendKeystroke", "ctrl-e"],
+    //         "ctrl-o": ["terminal::SendKeystroke", "ctrl-o"],
+    //         "ctrl-w": ["terminal::SendKeystroke", "ctrl-w"],
+    //         "ctrl-q": ["terminal::SendKeystroke", "ctrl-q"],
+    //         "ctrl-r": ["terminal::SendKeystroke", "ctrl-r"],
+    //         "ctrl-backspace": ["terminal::SendKeystroke", "ctrl-w"],
+    //         "ctrl-shift-a": "editor::SelectAll",
+    //         "ctrl-shift-f": "buffer_search::Deploy",
+    //         "ctrl-shift-l": "terminal::Clear",
+    //         "ctrl-shift-w": "pane::CloseActiveItem",
+    //         "up": ["terminal::SendKeystroke", "up"],
+    //         "pageup": ["terminal::SendKeystroke", "pageup"],
+    //         "down": ["terminal::SendKeystroke", "down"],
+    //         "pagedown": ["terminal::SendKeystroke", "pagedown"],
+    //         "escape": ["terminal::SendKeystroke", "escape"],
+    //         "enter": ["terminal::SendKeystroke", "enter"],
+    //         "shift-pageup": "terminal::ScrollPageUp",
+    //         "shift-pagedown": "terminal::ScrollPageDown",
+    //         "shift-up": "terminal::ScrollLineUp",
+    //         "shift-down": "terminal::ScrollLineDown",
+    //         "shift-home": "terminal::ScrollToTop",
+    //         "shift-end": "terminal::ScrollToBottom",
+    //         "ctrl-shift-space": "terminal::ToggleViMode",
+    //         "ctrl-shift-r": "terminal::RerunTask",
+    //         "ctrl-alt-r": "terminal::RerunTask",
+    //         "alt-t": "terminal::RerunTask",
+    //         "ctrl-shift-5": "pane::SplitRight",
+    //         "ctrl-shift-.": "agent::AddSelectionToThread",
+    //       },
+    //     },
+    //     {
+    //       "context": "Terminal && selection",
+    //       "bindings": {
+    //         "ctrl-c": "terminal::Copy",
+    //       },
+    //     },
+    //     {
+    //       "context": "OnboardingAiConfigurationModal",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "escape": "menu::Cancel",
+    //       },
+    //     },
+    //     {
+    //       "context": "Onboarding",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-=": ["zed::IncreaseUiFontSize", { "persist": false }],
+    //         "ctrl-+": ["zed::IncreaseUiFontSize", { "persist": false }],
+    //         "ctrl--": ["zed::DecreaseUiFontSize", { "persist": false }],
+    //         "ctrl-0": ["zed::ResetUiFontSize", { "persist": false }],
+    //         "ctrl-enter": "onboarding::Finish",
+    //         "alt-shift-l": "onboarding::SignIn",
+    //         "shift-alt-a": "onboarding::OpenAccount",
+    //       },
+    //     },
+    //     {
+    //       "context": "Welcome",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-n": "workspace::NewFile",
+    //         "ctrl-=": ["zed::IncreaseUiFontSize", { "persist": false }],
+    //         "ctrl-+": ["zed::IncreaseUiFontSize", { "persist": false }],
+    //         "ctrl--": ["zed::DecreaseUiFontSize", { "persist": false }],
+    //         "ctrl-0": ["zed::ResetUiFontSize", { "persist": false }],
+    //         "ctrl-1": ["welcome::OpenRecentProject", 0],
+    //         "ctrl-2": ["welcome::OpenRecentProject", 1],
+    //         "ctrl-3": ["welcome::OpenRecentProject", 2],
+    //         "ctrl-4": ["welcome::OpenRecentProject", 3],
+    //         "ctrl-5": ["welcome::OpenRecentProject", 4],
+    //       },
+    //     },
+    //     {
+    //       "context": "NotebookEditor",
+    //       "bindings": {
+    //         "shift-enter": "notebook::RunAndAdvance",
+    //         "ctrl-enter": "notebook::Run",
+    //         "ctrl-shift-enter": "notebook::RunAll",
+    //         "alt-up": "notebook::MoveCellUp",
+    //         "alt-down": "notebook::MoveCellDown",
+    //         "ctrl-m": "notebook::AddCodeBlock",
+    //         "ctrl-shift-m": "notebook::AddMarkdownBlock",
+    //         "ctrl-shift-r": "notebook::RestartKernel",
+    //         "ctrl-c": "notebook::InterruptKernel",
+    //       },
+    //     },
+    //     {
+    //       "context": "NotebookEditor && notebook_mode == command",
+    //       "bindings": {
+    //         "enter": "notebook::EnterEditMode",
+    //         "down": "menu::SelectNext",
+    //         "up": "menu::SelectPrevious",
+    //       },
+    //     },
+    //     {
+    //       "context": "NotebookEditor > Editor",
+    //       "bindings": {
+    //         "enter": "editor::Newline",
+    //         "shift-enter": "notebook::RunAndAdvance",
+    //         "ctrl-enter": "notebook::Run",
+    //         "ctrl-shift-enter": "notebook::RunAll",
+    //         "alt-up": "notebook::MoveCellUp",
+    //         "alt-down": "notebook::MoveCellDown",
+    //         "ctrl-m": "notebook::AddCodeBlock",
+    //         "ctrl-shift-m": "notebook::AddMarkdownBlock",
+    //         "ctrl-shift-r": "notebook::RestartKernel",
+    //         "escape": "notebook::EnterCommandMode",
+    //       },
+    //     },
+    //     {
+    //       "context": "SkillCreator",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-w": "workspace::CloseWindow",
+    //         "ctrl-enter": "skill_creator::SaveSkill",
+    //         "tab": "skill_creator::FocusNextField",
+    //         "shift-tab": "skill_creator::FocusPreviousField",
+    //       },
+    //     },
+    //     {
+    //       "context": "SkillCreator > Editor",
+    //       "use_key_equivalents": true,
+    //       "bindings": {
+    //         "ctrl-w": "workspace::CloseWindow",
+    //         "ctrl-enter": "skill_creator::SaveSkill",
+    //         "tab": "skill_creator::FocusNextField",
+    //         "shift-tab": "skill_creator::FocusPreviousField",
+    //       },
+    //     },
 ]
